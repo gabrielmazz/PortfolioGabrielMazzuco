@@ -30,9 +30,11 @@
 .portfolio-hero__description-slot {
   display: grid;
   width: min(100%, 34rem);
-  min-height: 1.6em;
+  height: 2.8em;
   place-items: center;
   margin-top: -1rem;
+  font-size: clamp(16px, 0.75vw, 20px);
+  line-height: 1.4;
 }
 
 @media (max-width: 600px) {
@@ -61,6 +63,9 @@
   }
 
   .portfolio-hero__description-slot {
+    height: 4.05em;
     margin-top: 0rem;
+    font-size: clamp(9px, 3.6vw, 11px);
+    line-height: 1.35;
   }
 }
