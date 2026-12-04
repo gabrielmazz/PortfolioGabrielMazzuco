@@ -1,0 +1,28 @@
+/* Texto de identificação do portfólio */
+.portfolio-header__identity {
+	display: flex;
+	flex: 1 1 auto;
+	flex-direction: column;
+	justify-content: center;
+	gap: 4px;
+	min-width: 190px;
+	padding-inline: clamp(20px, 3vw, 42px);
+	border-inline-end: 1px solid var(--header-rule);
+	font-size: 9px;
+	line-height: 1.2;
+	letter-spacing: 0.08em;
+}
+
+.portfolio-header__identity span {
+	color: var(--header-muted);
+}
+
+.portfolio-header__identity strong {
+	font-weight: 600;
+}
+
+@media (max-width: 760px) {
+	.portfolio-header__identity {
+		display: none;
+	}
+}

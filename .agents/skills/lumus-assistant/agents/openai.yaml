@@ -1,0 +1,4 @@
+interface:
+  display_name: "Desenvolver Lumus IA"
+  short_description: "Conversa e execução integradas ao Lumus Finanças"
+  default_prompt: "Use $lumus-assistant para implementar o fluxo conversacional solicitado no Lumus IA, com integração real ao sistema e validação dos cenários afetados."

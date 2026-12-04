@@ -1,0 +1,25 @@
+/* Alinhamento geral dos elementos do header */
+.portfolio-header__inner {
+	display: flex;
+	align-items: stretch;
+	width: min(100%, 1680px);
+	min-height: 76px;
+	margin-inline: auto;
+	padding-inline: clamp(18px, 3vw, 44px);
+}
+
+.portfolio-header__brand-identity {
+	display: contents;
+}
+
+@media (max-width: 760px) {
+	.portfolio-header__inner {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		padding-inline: 0;
+	}
+
+	.portfolio-header__brand-identity {
+		display: contents;
+	}
+}

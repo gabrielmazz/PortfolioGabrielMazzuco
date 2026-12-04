@@ -1,0 +1,73 @@
+/* Linha e ponto decorativos do lado direito */
+.portfolio-header__signature {
+	display: flex;
+	flex: 0 0 auto;
+	align-items: center;
+	justify-content: flex-end;
+	padding-inline-start: 24px;
+}
+
+.portfolio-header__signature-mark {
+	display: flex;
+	align-items: center;
+	gap: 20px;
+}
+
+.portfolio-header__signature-mark--left {
+	display: none;
+}
+
+.portfolio-header__signature-mark--right {
+	display: flex;
+}
+
+.portfolio-header__signature-line {
+	width: min(7vw, 76px);
+	height: 1px;
+	background: var(--header-muted);
+}
+
+.portfolio-header__signature-dot {
+	width: 12px;
+	height: 12px;
+	flex: 0 0 12px;
+	border-radius: 50%;
+	background: var(--header-ink);
+}
+
+@media (max-width: 760px) {
+	.portfolio-header__signature {
+		display: contents;
+	}
+
+	.portfolio-header__signature-mark {
+		gap: 5px;
+	}
+
+	.portfolio-header__signature-mark--left {
+		display: flex;
+		grid-column: 1;
+		grid-row: 1;
+		justify-content: center;
+		min-height: 68px;
+		border-inline-end: 1px solid var(--header-rule);
+	}
+
+	.portfolio-header__signature-mark--right {
+		grid-column: 3;
+		grid-row: 1;
+		flex-direction: row-reverse;
+		justify-content: center;
+		min-height: 68px;
+	}
+
+	.portfolio-header__signature-line {
+		width: 10px;
+	}
+
+	.portfolio-header__signature-dot {
+		width: 6px;
+		height: 6px;
+		flex-basis: 6px;
+	}
+}
