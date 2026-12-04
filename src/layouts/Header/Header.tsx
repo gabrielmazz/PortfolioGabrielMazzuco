@@ -1,5 +1,5 @@
 import smallLogoBlack from '../../assets/logo/smallLogoBlack.png'
-import './css/Header.css'
+import './css/header.css'
 import './css/structureBar.css'
 import './css/brand.css'
 import './css/identity.css'

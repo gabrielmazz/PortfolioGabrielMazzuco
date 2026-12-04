@@ -1,6 +1,6 @@
 /* Superfície e paleta da barra */
 .portfolio-header {
-	--header-paper: #e9e8e4;
+	--header-paper: transparent;
 	--header-ink: #171715;
 	--header-muted: #5d5c57;
 	--header-rule: #b9b8b2;

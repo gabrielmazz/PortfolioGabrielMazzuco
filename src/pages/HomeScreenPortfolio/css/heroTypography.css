@@ -1,0 +1,66 @@
+.portfolio-hero__subtitle {
+  margin: 0;
+  font-size: clamp(20px, 0.9vw, 25px);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.portfolio-hero__role {
+  margin: 20px 0 0;
+  font-size: clamp(15px, 1.5vw, 19px);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.portfolio-hero__description {
+  max-width: 34rem;
+  margin: 0;
+  color: #5d5c57;
+  font-size: clamp(16px, 0.75vw, 20px);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.portfolio-hero__description-slot {
+  display: grid;
+  width: min(100%, 34rem);
+  min-height: 1.6em;
+  place-items: center;
+  margin-top: -1rem;
+}
+
+@media (max-width: 600px) {
+  .portfolio-hero__subtitle {
+    width: max-content;
+    max-width: 100%;
+    font-size: clamp(9px, 4.4vw, 13px);
+    letter-spacing: 0.01em;
+    line-height: 1.35;
+  }
+
+  .portfolio-hero__description {
+    font-size: clamp(9px, 3.6vw, 11px);
+    letter-spacing: 0.01em;
+    line-height: 1.35;
+  }
+
+  .portfolio-hero__subtitle .split-parent {
+    white-space: nowrap !important;
+  }
+
+  .portfolio-hero__role {
+    margin-top: 12px;
+    font-size: 13px;
+    letter-spacing: 0.1em;
+  }
+
+  .portfolio-hero__description-slot {
+    margin-top: 0rem;
+  }
+}
