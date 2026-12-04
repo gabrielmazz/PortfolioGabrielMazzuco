@@ -1,0 +1,30 @@
+/* Marca e logo */
+.portfolio-header__brand {
+	display: grid;
+	flex: 0 0 72px;
+	place-items: center;
+	border-inline-end: 1px solid var(--header-rule);
+}
+
+.portfolio-header__brand img {
+	display: block;
+	width: 42px;
+	height: 42px;
+	object-fit: contain;
+}
+
+.portfolio-header__brand:focus-visible {
+	position: relative;
+	z-index: 1;
+	outline: 2px solid var(--header-ink);
+	outline-offset: -5px;
+}
+
+@media (max-width: 760px) {
+	.portfolio-header__brand {
+		grid-column: 2;
+		grid-row: 1;
+		flex-basis: auto;
+		min-height: 68px;
+	}
+}
