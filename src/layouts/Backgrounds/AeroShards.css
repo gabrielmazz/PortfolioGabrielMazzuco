@@ -1,0 +1,127 @@
+.aero-shards {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.aero-shards-canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.portfolio-background {
+  position: fixed;
+  inset-block-start: 0;
+  inset-inline: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.portfolio-background-fallback {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-color: #e9e8e4;
+  background-image:
+    radial-gradient(ellipse at 18% 78%, rgb(83 80 72 / 22%), transparent 42%),
+    radial-gradient(ellipse at 82% 24%, rgb(150 139 116 / 26%), transparent 38%),
+    linear-gradient(135deg, #e9e8e4 0%, #e4e2dc 100%);
+}
+
+.portfolio-background-fallback::before,
+.portfolio-background-fallback::after {
+  position: absolute;
+  display: block;
+  content: '';
+  pointer-events: none;
+  clip-path: polygon(50% 0, 100% 24%, 84% 100%, 14% 82%, 0 30%);
+}
+
+.portfolio-background-fallback::before {
+  top: 20%;
+  left: -8%;
+  width: min(48vw, 620px);
+  height: min(64vh, 620px);
+  min-height: 320px;
+  transform: rotate(-18deg);
+  background: linear-gradient(140deg, rgb(62 60 54 / 13%), rgb(255 255 255 / 24%) 52%, rgb(144 133 114 / 12%));
+}
+
+.portfolio-background-fallback::after {
+  right: -10%;
+  bottom: -18%;
+  width: min(42vw, 540px);
+  height: min(58vh, 560px);
+  min-height: 280px;
+  transform: rotate(24deg);
+  background: linear-gradient(35deg, rgb(144 133 114 / 14%), rgb(255 255 255 / 26%) 48%, rgb(62 60 54 / 10%));
+}
+
+.portfolio-background-fallback--static {
+  z-index: 2;
+  background-image:
+    radial-gradient(ellipse at 20% 76%, rgb(83 80 72 / 26%), transparent 46%),
+    radial-gradient(ellipse at 82% 26%, rgb(150 139 116 / 30%), transparent 42%),
+    linear-gradient(135deg, #e9e8e4 0%, #e0ded7 100%);
+}
+
+.portfolio-background-fallback--static::before,
+.portfolio-background-fallback--static::after {
+  position: absolute;
+  display: block;
+  content: '';
+  pointer-events: none;
+  clip-path: polygon(50% 0, 100% 24%, 84% 100%, 14% 82%, 0 30%);
+}
+
+.portfolio-background-fallback--static::before {
+  top: 20%;
+  left: -8%;
+  width: min(48vw, 620px);
+  height: min(64vh, 620px);
+  min-height: 320px;
+  transform: rotate(-18deg);
+  background: linear-gradient(140deg, rgb(62 60 54 / 24%), rgb(255 255 255 / 28%) 52%, rgb(144 133 114 / 18%));
+}
+
+.portfolio-background-fallback--static::after {
+  right: -10%;
+  bottom: -18%;
+  width: min(42vw, 540px);
+  height: min(58vh, 560px);
+  min-height: 280px;
+  transform: rotate(24deg);
+  background: linear-gradient(35deg, rgb(144 133 114 / 20%), rgb(255 255 255 / 32%) 48%, rgb(62 60 54 / 16%));
+}
+
+@media (max-width: 760px) {
+  .portfolio-background-fallback {
+    background-image:
+      radial-gradient(ellipse at 50% 78%, rgb(83 80 72 / 20%), transparent 50%),
+      linear-gradient(155deg, #e9e8e4 0%, #e2e0d9 100%);
+  }
+
+  .portfolio-background-fallback--static::before {
+    top: 25%;
+    left: -28%;
+    width: 72vw;
+    height: 46vh;
+    min-height: 260px;
+  }
+
+  .portfolio-background-fallback--static::after {
+    right: -26%;
+    bottom: -8%;
+    width: 68vw;
+    height: 42vh;
+    min-height: 240px;
+  }
+}
