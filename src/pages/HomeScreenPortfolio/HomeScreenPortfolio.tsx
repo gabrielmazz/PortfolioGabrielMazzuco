@@ -7,6 +7,7 @@ import SplitText from '../../shared/components/titles/SplitText/SplitText'
 
 // Importação dos componentes de Layout
 import HeaderPortfolio from '../../layouts/Header/Header'
+import PortfolioAbout from './PortfolioAbout'
 
 // Importação do Background do React Bits
 import AeroShards from '../../layouts/Backgrounds/AeroShards'
@@ -78,83 +79,85 @@ function HomeScreenPortfolio() {
 					setWebGpuFailed(true)
 				}}
 			/>
-			<main className="portfolio-app">
+			<main className="portfolio-app" id="inicio">
 				<HeaderPortfolio />
+				<div className="portfolio-intro">
+					{/* Seção de apresentação */}
+					<section className="portfolio-hero" aria-label="Apresentação">
+						<div className="portfolio-hero__name-slot" aria-live="polite">
+							{showName && (
+								<h2 className="portfolio-hero__subtitle">
+									<SplitText
+										text="Olá, meu nome é Gabriel Mazzuco"
+										className="font-semibold text-center"
+										effect="rise"
+										splitType="words"
+										delay={45}
+										duration={1.25}
+										staggerFrom="edges"
+										trigger="load"
+										hoverEffect="lift"
+										loop={false}
+										mask={false}
+										threshold={0.1}
+										rootMargin="-100px"
+										textAlign="center"
+										tag="span"
+										onLetterAnimationComplete={() => setShowDescription(true)}
+									/>
+								</h2>
+							)}
+						</div>
 
-				{/* Seção de apresentação */}
-				<section className="portfolio-hero" aria-label="Apresentação">
-					<div className="portfolio-hero__name-slot" aria-live="polite">
-						{showName && (
-							<h2 className="portfolio-hero__subtitle">
+						<h1 className="portfolio-hero__title" aria-label="Desenvolvedor de software Full Stack">
+							<div className="portfolio-hero__title-desktop" aria-hidden="true">
+								<TechText
+									text="Desenvolvedor de software Full Stack"
+									fontWeight={600}
+									fontSize={150}
+									intro="metrics"
+									color="#171715"
+									accentColor="#908572"
+									reveal="letter"
+									specks={6}
+									labels={false}
+									draggable={false}
+									clickKick={false}
+									sweep={false}
+									guides={false}
+									onIntroComplete={() => setShowName(true)}
+								/>
+							</div>
+							<div className="portfolio-hero__title-mobile" aria-hidden="true">
+								<span>Desenvolvedor de software</span>
+								<span>Full Stack</span>
+							</div>
+						</h1>
+
+						<div className="portfolio-hero__description-slot" aria-live="polite">
+							{showDescription && (
 								<SplitText
-									text="Olá, meu nome é Gabriel Mazzuco"
-									className="font-semibold text-center"
+									text="Crio soluções digitais com código, clareza e propósito."
+									className="portfolio-hero__description"
 									effect="rise"
+									from={{ opacity: 0, y: -18 }}
+									to={{ opacity: 1, y: 0 }}
 									splitType="words"
-									delay={45}
-									duration={1.25}
-									staggerFrom="edges"
+									delay={35}
+									duration={0.9}
+									staggerFrom="start"
 									trigger="load"
-									hoverEffect="lift"
-									loop={false}
 									mask={false}
 									threshold={0.1}
 									rootMargin="-100px"
 									textAlign="center"
-									tag="span"
-									onLetterAnimationComplete={() => setShowDescription(true)}
+									tag="p"
 								/>
-							</h2>
-						)}
-					</div>
-
-					<h1 className="portfolio-hero__title" aria-label="Desenvolvedor de software Full Stack">
-						<div className="portfolio-hero__title-desktop" aria-hidden="true">
-							<TechText
-								text="Desenvolvedor de software Full Stack"
-								fontWeight={600}
-								fontSize={150}
-								intro="metrics"
-								color="#171715"
-								accentColor="#908572"
-								reveal="letter"
-								specks={6}
-								labels={false}
-								draggable={false}
-								clickKick={false}
-								sweep={false}
-								guides={false}
-								onIntroComplete={() => setShowName(true)}
-							/>
+							)}
 						</div>
-						<div className="portfolio-hero__title-mobile" aria-hidden="true">
-							<span>Desenvolvedor de software</span>
-							<span>Full Stack</span>
-						</div>
-					</h1>
-
-					<div className="portfolio-hero__description-slot" aria-live="polite">
-						{showDescription && (
-							<SplitText
-								text="Crio soluções digitais com código, clareza e propósito."
-								className="portfolio-hero__description"
-								effect="rise"
-								from={{ opacity: 0, y: -18 }}
-								to={{ opacity: 1, y: 0 }}
-								splitType="words"
-								delay={35}
-								duration={0.9}
-								staggerFrom="start"
-								trigger="load"
-								mask={false}
-								threshold={0.1}
-								rootMargin="-100px"
-								textAlign="center"
-								tag="p"
-							/>
-						)}
-					</div>
-				</section>
+					</section>
+				</div>
+				<PortfolioAbout />
 			</main>
 		</>
 	)

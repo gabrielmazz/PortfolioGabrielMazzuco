@@ -14,7 +14,7 @@ const navigationLinks = [
 
 function HeaderPortfolio() {
 	return (
-		<header className="portfolio-header" id="inicio">
+		<header className="portfolio-header">
 			<div className="portfolio-header__inner">
 
 				{/* Marca e identificação */}

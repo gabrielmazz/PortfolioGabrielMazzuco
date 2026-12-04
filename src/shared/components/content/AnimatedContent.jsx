@@ -17,6 +17,23 @@ const WIPES = {
     'radial-gradient(farthest-corner at 50% 50%, #000 calc(var(--ac-wipe) * 140% - 40%), transparent calc(var(--ac-wipe) * 140%))'
 };
 
+function createRevealRanges(targets, start, end, viewportHeight, threshold) {
+  const idealDistance = (end - start) / targets.length;
+  const minimumDistance = Math.min(idealDistance, viewportHeight * 0.04);
+  const entryOffset = viewportHeight * (0.05 - threshold);
+  let previousEnd = start;
+
+  return targets.map((target, index) => {
+    const remaining = targets.length - index - 1;
+    const latestEnd = end - remaining * minimumDistance;
+    const entry = start + target.offsetTop + entryOffset;
+    const from = Math.min(latestEnd - minimumDistance, Math.max(previousEnd, start + index * idealDistance, entry));
+    const to = Math.min(latestEnd, from + idealDistance);
+    previousEnd = to;
+    return { from, to };
+  });
+}
+
 const AnimatedContent = ({
   children,
   container,
@@ -149,6 +166,31 @@ const AnimatedContent = ({
       }
 
       const start = `top ${(1 - threshold) * 100}%`;
+
+      if (scrub === 'in-view') {
+        let ranges = [];
+        const updateProgress = ({ scroll }) => {
+          const position = scroll();
+          const progress = ranges.reduce((total, { from, to }) => {
+            return total + gsap.utils.clamp(0, 1, (position - from) / (to - from));
+          }, 0);
+          tl.progress(progress / targets.length);
+        };
+
+        ScrollTrigger.create({
+          trigger: el,
+          scroller,
+          start,
+          end: 'clamp(bottom 90%)',
+          onRefresh: self => {
+            const viewportHeight = scroller?.clientHeight || window.innerHeight;
+            ranges = createRevealRanges(targets, self.start, self.end, viewportHeight, threshold);
+            updateProgress(self);
+          },
+          onUpdate: updateProgress
+        });
+        return;
+      }
 
       if (scrub) {
         ScrollTrigger.create({

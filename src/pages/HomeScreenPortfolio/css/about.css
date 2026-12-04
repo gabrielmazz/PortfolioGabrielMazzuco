@@ -1,0 +1,111 @@
+.portfolio-about {
+  --about-rule: #b9b8b2;
+  display: grid;
+  align-items: center;
+  min-height: calc(100svh - var(--portfolio-header-height));
+  padding: clamp(2rem, 6vh, 5rem) clamp(18px, 3vw, 44px);
+  scroll-margin-block-start: var(--portfolio-header-height);
+  color: #171715;
+}
+
+.portfolio-about__layout {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  width: min(100%, 1592px);
+  margin-inline: auto;
+  border-block: 1px solid var(--about-rule);
+}
+
+.portfolio-about__portrait,
+.portfolio-about__bio {
+  grid-column: 1 / -1;
+  padding-block: clamp(1.5rem, 4vw, 3rem);
+}
+
+.portfolio-about__portrait {
+  display: flex;
+  justify-content: center;
+}
+
+.portfolio-about__portrait .profile-card__body {
+  border-radius: 0;
+}
+
+.portfolio-about__bio {
+  border-block-start: 1px solid var(--about-rule);
+}
+
+.portfolio-about__bio h2 {
+  margin: 0 0 1rem;
+  font-size: clamp(2.125rem, 5vw, 4.5rem);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1.05;
+  text-transform: uppercase;
+}
+
+.portfolio-about__bio p {
+  max-width: 51ch;
+  margin: 0;
+  color: #3f3e39;
+  font-size: clamp(1rem, 1.45vw, 1.125rem);
+  line-height: 1.65;
+}
+
+.portfolio-about__fact {
+  margin: 0;
+  padding: 1rem clamp(0.375rem, 1.4vw, 1.25rem);
+  border-block-start: 1px solid var(--about-rule);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.portfolio-about__fact + .portfolio-about__fact {
+  border-inline-start: 1px solid var(--about-rule);
+}
+
+.portfolio-about__fact dt {
+  margin-bottom: 0.4rem;
+  color: #5d5c57;
+  font-size: 0.625rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.portfolio-about__fact dd {
+  margin: 0;
+  font-size: clamp(0.875rem, 1.6vw, 1.0625rem);
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+@media (min-width: 46rem) {
+  .portfolio-about__layout {
+    grid-template-columns: minmax(0, 38%) repeat(2, minmax(0, 1fr)) minmax(0, 1.25fr);
+  }
+
+  .portfolio-about__portrait {
+    grid-area: 1 / 1 / span 2;
+    align-items: center;
+    justify-content: flex-start;
+    padding-inline-end: clamp(2rem, 5vw, 5rem);
+    border-inline-end: 1px solid var(--about-rule);
+  }
+
+  .portfolio-about__bio {
+    grid-column: 2 / -1;
+    align-content: center;
+    border-block-start: 0;
+  }
+
+  .portfolio-about__fact {
+    grid-row: 2;
+  }
+
+  .portfolio-about__bio,
+  .portfolio-about__fact {
+    padding-inline: clamp(0.75rem, 2.5vw, 2.5rem);
+  }
+}
