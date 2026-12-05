@@ -1,4 +1,7 @@
+// Importação da imagem do logotipo pequeno em preto
 import smallLogoBlack from '../../assets/logo/smallLogoBlack.png'
+
+// Importação dos arquivos CSS específicos para o componente Header
 import './css/header.css'
 import './css/structureBar.css'
 import './css/brand.css'
@@ -6,6 +9,7 @@ import './css/identity.css'
 import './css/navigation.css'
 import './css/signature.css'
 
+// Definição dos links de navegação do cabeçalho, labels e hrefs correspondentes
 const navigationLinks = [
 	{ label: 'PROJETOS', href: '#projetos' },
 	{ label: 'SOBRE', href: '#sobre' },

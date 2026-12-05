@@ -12,8 +12,8 @@
 
 .portfolio-hero__title {
   position: relative;
-  width: min(100%, 820px);
-  height: clamp(88px, 12vh, 132px);
+  width: min(100%, 1100px);
+  height: clamp(144px, 20vh, 180px);
   margin: 0;
 }
 
