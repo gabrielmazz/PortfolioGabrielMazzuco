@@ -8,6 +8,7 @@ import SplitText from '../../shared/components/titles/SplitText/SplitText'
 // Importação dos componentes de Layout
 import HeaderPortfolio from '../../layouts/Header/Header'
 import PortfolioAbout from '../../layouts/Components/About/PortfolioAbout'
+import PortfolioTimeline from '../../layouts/Components/Timeline/PortfolioTimeline'
 
 // Importação do Background do React Bits
 import AeroShards from '../../layouts/Backgrounds/AeroShards'
@@ -158,6 +159,7 @@ function HomeScreenPortfolio() {
 					</section>
 				</div>
 				<PortfolioAbout />
+				<PortfolioTimeline />
 			</main>
 		</>
 	)
