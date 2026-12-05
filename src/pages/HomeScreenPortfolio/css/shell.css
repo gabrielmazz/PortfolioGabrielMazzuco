@@ -1,8 +1,26 @@
+html {
+  scrollbar-width: none;
+}
+
+html::-webkit-scrollbar {
+  display: none;
+}
+
 .portfolio-app {
+  --portfolio-header-height: 77px;
   font-family: Arial, Helvetica, sans-serif;
   position: relative;
   z-index: 3;
+}
+
+.portfolio-intro {
   display: flex;
   flex-direction: column;
-  min-height: 100svh;
+  min-height: calc(100svh - var(--portfolio-header-height));
+}
+
+@media (max-width: 760px) {
+  .portfolio-app {
+    --portfolio-header-height: 118px;
+  }
 }
