@@ -92,7 +92,7 @@ function HomeScreenPortfolio() {
 										text="Olá, meu nome é Gabriel Mazzuco"
 										className="font-semibold text-center"
 										effect="rise"
-										splitType="words"
+										splitType="chars"
 										delay={45}
 										duration={1.25}
 										staggerFrom="edges"
@@ -104,6 +104,17 @@ function HomeScreenPortfolio() {
 										rootMargin="-100px"
 										textAlign="center"
 										tag="span"
+										delay={50}
+										duration={1.25}
+										staggerFrom="start"
+										trigger="view"
+										hoverEffect="lift"
+										loop={false}
+										loopDelay={1.5}
+										mask={false}
+										threshold={0.1}
+										rootMargin="-100px"
+										textAlign="center"
 										onLetterAnimationComplete={() => setShowDescription(true)}
 									/>
 								</h2>
@@ -143,7 +154,7 @@ function HomeScreenPortfolio() {
 									effect="rise"
 									from={{ opacity: 0, y: -18 }}
 									to={{ opacity: 1, y: 0 }}
-									splitType="words"
+									splitType="chars"
 									delay={35}
 									duration={0.9}
 									staggerFrom="start"
@@ -153,6 +164,17 @@ function HomeScreenPortfolio() {
 									rootMargin="-100px"
 									textAlign="center"
 									tag="p"
+									delay={50}
+									duration={1.25}
+									staggerFrom="start"
+									trigger="view"
+									hoverEffect="lift"
+									loop={false}
+									loopDelay={1.5}
+									mask={false}
+									threshold={0.1}
+									rootMargin="-100px"
+									textAlign="center"
 								/>
 							)}
 						</div>

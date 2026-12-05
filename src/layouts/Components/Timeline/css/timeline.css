@@ -91,6 +91,11 @@
 	letter-spacing: -0.07em;
 }
 
+.portfolio-timeline__milestone[data-date-unrevealed] .portfolio-timeline__year,
+.portfolio-timeline__milestone[data-date-unrevealed] .portfolio-timeline__month {
+	opacity: 0;
+}
+
 .portfolio-timeline__month {
 	position: absolute;
 	inset-block-start: clamp(0.875rem, 2.1vw, 2rem);

@@ -7,19 +7,19 @@ export const careerMilestones = [
 	},
 	{
 		date: '2021-03',
-		title: 'Software livre e inclusão digital',
+		title: 'Professor de Informática para adolescentes',
 		organization: 'Unioeste',
 		description: 'Dei aulas de informática para adolescentes de Cascavel em um projeto de extensão com software livre.',
 	},
 	{
 		date: '2022-04',
-		title: 'Noções básicas de informática',
+		title: 'Professor de Informática para cuidadores de idosos e adultos',
 		organization: 'Unioeste',
-		description: 'Ministrei aulas de informática para cuidadores de idosos e adultos em Cascavel.',
+		description: 'Ministrei aulas de informática para cuidadores de idosos e adultos em Cascavel',
 	},
 	{
 		date: '2022-08',
-		title: 'Formação integral de adolescentes',
+		title: 'Professor de Informática para adolescentes das periferias',
 		organization: 'Unioeste',
 		description: 'Participei de um projeto para adolescentes das periferias de Cascavel que reunia saúde, meio ambiente, cultura e tecnologia.',
 	},
