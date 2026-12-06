@@ -9,6 +9,7 @@ import SplitText from '../../shared/components/titles/SplitText/SplitText'
 import HeaderPortfolio from '../../layouts/Header/Header'
 import PortfolioAbout from '../../layouts/Components/About/PortfolioAbout'
 import PortfolioTimeline from '../../layouts/Components/Timeline/PortfolioTimeline'
+import PortfolioProjects from '../../layouts/Components/Projects/PortfolioProjects'
 
 // Importação do Background do React Bits
 import AeroShards from '../../layouts/Backgrounds/AeroShards'
@@ -93,16 +94,6 @@ function HomeScreenPortfolio() {
 										className="font-semibold text-center"
 										effect="rise"
 										splitType="chars"
-										delay={45}
-										duration={1.25}
-										staggerFrom="edges"
-										trigger="load"
-										hoverEffect="lift"
-										loop={false}
-										mask={false}
-										threshold={0.1}
-										rootMargin="-100px"
-										textAlign="center"
 										tag="span"
 										delay={50}
 										duration={1.25}
@@ -155,14 +146,6 @@ function HomeScreenPortfolio() {
 									from={{ opacity: 0, y: -18 }}
 									to={{ opacity: 1, y: 0 }}
 									splitType="chars"
-									delay={35}
-									duration={0.9}
-									staggerFrom="start"
-									trigger="load"
-									mask={false}
-									threshold={0.1}
-									rootMargin="-100px"
-									textAlign="center"
 									tag="p"
 									delay={50}
 									duration={1.25}
@@ -182,6 +165,7 @@ function HomeScreenPortfolio() {
 				</div>
 				<PortfolioAbout />
 				<PortfolioTimeline />
+				<PortfolioProjects />
 			</main>
 		</>
 	)

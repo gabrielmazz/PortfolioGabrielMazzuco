@@ -217,13 +217,9 @@ function PortfolioTimeline() {
 														text={year}
 														className="portfolio-timeline__year-text"
 														splitType="chars"
-														delay={45}
-														duration={0.75}
 														from={{ opacity: 0, y: 16 }}
 														to={{ opacity: 1, y: 0 }}
-														trigger={animationTrigger}
 														tag="span"
-														textAlign="left"
 														effect="rise"
 														delay={50}
 														duration={1.25}
