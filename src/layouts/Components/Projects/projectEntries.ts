@@ -1,6 +1,3 @@
-
-// import desktopResult from '../../../assets/projects/algorithms/desktop-result.png'
-
 // Importação da imagens do Aliare Engine
 import aliareEngineLogo from '../../../assets/projects/aliareEngine/aliareEngineLogoPng.png'
 

@@ -3,17 +3,126 @@ import { useGSAP } from '@gsap/react'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 
-import { careerMilestones } from './careerMilestones'
+import { careerMilestones, type CareerMilestone } from './careerMilestones'
 import SplitText from '../../../shared/components/titles/SplitText/SplitText'
 import TechText from '../../../shared/components/titles/TechText/TechText'
+import { GalleryAccordion } from '../../../shared/components/galleryAccordion/GalleryAccordion'
+import {
+	WarpDialog,
+	WarpDialogContent,
+	WarpDialogDescription,
+	WarpDialogTrigger,
+} from '../../../shared/components/warpModal/WarpDialog'
 import './css/timeline.css'
 
 gsap.registerPlugin(useGSAP, ScrollTrigger)
 
-const PINNED_LAYOUT = '(prefers-reduced-motion: no-preference) and (min-height: 38rem)'
-const SHORT_LAYOUT = '(prefers-reduced-motion: no-preference) and (height < 38rem)'
+const PINNED_LAYOUT = '(prefers-reduced-motion: no-preference) and (min-height: 46rem)'
+const SHORT_LAYOUT = '(prefers-reduced-motion: no-preference) and (height < 46rem)'
 const PROGRESS_STEPS = 100
 const monthFormatter = new Intl.DateTimeFormat('pt-BR', { month: 'short', timeZone: 'UTC' })
+const milestoneDateFormatter = new Intl.DateTimeFormat('pt-BR', { month: 'long', year: 'numeric', timeZone: 'UTC' })
+
+type CareerMilestoneDialogProps = {
+	milestone: CareerMilestone
+	onTriggerFocus: (button: HTMLButtonElement) => void
+}
+
+function CareerMilestoneDialog({ milestone, onTriggerFocus }: CareerMilestoneDialogProps) {
+	const [titleAnimationComplete, setTitleAnimationComplete] = useState(false)
+	const { date, title, organization, modalDetails, images, current } = milestone
+
+	return (
+		<WarpDialog onOpenChange={open => {
+			if (!open) setTitleAnimationComplete(false)
+		}}>
+			<WarpDialogTrigger
+				className="portfolio-timeline__details-button"
+				aria-label={`Ver detalhes (${title})`}
+				onFocus={event => onTriggerFocus(event.currentTarget)}
+			>
+				Ver detalhes
+			</WarpDialogTrigger>
+			<WarpDialogContent
+				title={
+					<TechText
+						text={title}
+						className="warp-dialog__title-text"
+						fontWeight={600}
+						fontSize={150}
+						intro="metrics"
+						introDuration={1.5}
+						color="#fff7f5"
+						accentColor="#b9b8b2"
+						reveal="letter"
+						specks={4}
+						labels={false}
+						draggable={false}
+						clickKick={false}
+						sweep={false}
+						guides={false}
+						onIntroComplete={() => setTitleAnimationComplete(true)}
+					/>
+				}
+			>
+				<p
+					className="portfolio-timeline__modal-meta"
+					aria-hidden={!titleAnimationComplete}
+				>
+					{titleAnimationComplete && (
+						<>
+							<span>
+								<SplitText
+									text={organization}
+									className="portfolio-timeline__modal-meta-text"
+									effect="rise"
+									from={{ opacity: 0, y: -18 }}
+									to={{ opacity: 1, y: 0 }}
+									splitType="chars"
+									tag="span"
+									delay={35}
+									duration={0.8}
+									staggerFrom="start"
+									trigger="load"
+									loop={false}
+									mask={false}
+									textAlign="left"
+								/>
+							</span>
+							<time dateTime={date}>
+								<SplitText
+									text={milestoneDateFormatter.format(new Date(date))}
+									className="portfolio-timeline__modal-meta-text"
+									effect="rise"
+									from={{ opacity: 0, y: -18 }}
+									to={{ opacity: 1, y: 0 }}
+									splitType="chars"
+									tag="span"
+									delay={35}
+									duration={0.8}
+									staggerFrom="start"
+									trigger="load"
+									loop={false}
+									mask={false}
+									textAlign="left"
+								/>
+							</time>
+							{current && <span>Atual</span>}
+						</>
+					)}
+				</p>
+				<div className="portfolio-timeline__modal-copy">
+					{modalDetails && (
+						<WarpDialogDescription>
+							{modalDetails.map(paragraph => <span key={paragraph}>{paragraph}</span>)}
+						</WarpDialogDescription>
+					)}
+					{images?.length ? <GalleryAccordion items={images} /> : null}
+				</div>
+			</WarpDialogContent>
+		</WarpDialog>
+	)
+}
 
 function PortfolioTimeline() {
 	const [horizontalTimeline, setHorizontalTimeline] = useState(() =>
@@ -157,6 +266,17 @@ function PortfolioTimeline() {
 		seek(trigger.progress + direction * cardWidth / (trigger.end - trigger.start))
 	}
 
+	const revealFocusedButton = (button: HTMLButtonElement) => {
+		const trigger = scrollTriggerRef.current
+		const viewport = viewportRef.current
+		if (!trigger || !viewport || !button.matches(':focus-visible')) return
+
+		const { left, right } = button.getBoundingClientRect()
+		const viewportBounds = viewport.getBoundingClientRect()
+		const offset = Math.max(0, right - viewportBounds.right) + Math.min(0, left - viewportBounds.left)
+		if (offset !== 0) seek(trigger.progress + offset / (trigger.end - trigger.start))
+	}
+
 	return (
 
 		// Seção de trajetória profissional com linha do tempo interativa, incluindo controles de navegação e progresso.
@@ -195,7 +315,8 @@ function PortfolioTimeline() {
 					<ol id="trajetoria-marcos" className="portfolio-timeline__track" ref={trackRef} role="list">
 
 						{/* Marcos da trajetória, sendo um map que percorre por todos os passos dado na carreira */}
-						{careerMilestones.map(({ date, title, organization, description, current }, index) => {
+						{careerMilestones.map((milestone, index) => {
+							const { date, title, organization, description, current } = milestone
 							const isRevealed = !horizontalTimeline || revealedMilestones.has(index)
 							const year = date.slice(0, 4)
 							const month = monthFormatter.format(new Date(date)).replace(/\.$/, '')
@@ -266,6 +387,10 @@ function PortfolioTimeline() {
 										<p className="portfolio-timeline__organization">{organization}</p>
 										<h3>{title}</h3>
 										<p className="portfolio-timeline__description">{description}</p>
+									<CareerMilestoneDialog
+										milestone={milestone}
+										onTriggerFocus={revealFocusedButton}
+									/>
 									</div>
 								</li>
 							)
