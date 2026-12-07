@@ -1,12 +1,16 @@
 import {
+  BrainCircuit,
   Box,
   Cuboid,
   Database,
+  Image,
   Network,
   Route,
+  Sigma,
   ShieldCheck,
   Terminal,
   WandSparkles,
+  Webhook,
   Workflow,
   type LucideIcon,
 } from "lucide-react"
@@ -31,6 +35,7 @@ import leafletIcon from "@iconify-icons/simple-icons/leaflet"
 import tailwindIcon from "@iconify-icons/simple-icons/tailwindcss"
 import openStreetMapIcon from "@iconify-icons/simple-icons/openstreetmap"
 import cartoIcon from "@iconify-icons/simple-icons/carto"
+import firebaseIcon from "@iconify-icons/simple-icons/firebase"
 
 import { IconBar, IconBarItem } from "./IconBar"
 
@@ -38,6 +43,9 @@ export type TechnologyId =
   | "c"
   | "java"
   | "spring-boot"
+  | "api"
+  | "firebase"
+  | "ai"
   | "http-client"
   | "docker"
   | "git"
@@ -50,6 +58,8 @@ export type TechnologyId =
   | "pygame"
   | "tkinter"
   | "computer-graphics"
+  | "image-processing"
+  | "mathematics"
   | "rendering-3d"
   | "react-native"
   | "typescript"
@@ -101,6 +111,9 @@ const technologyIcons: Record<TechnologyId, ReactNode> = {
   c: logo(cIcon),
   java: logo(javaIcon),
   "spring-boot": logo(springBootIcon),
+  api: symbol(Webhook),
+  firebase: logo(firebaseIcon),
+  ai: symbol(BrainCircuit),
   "http-client": symbol(Network),
   docker: logo(dockerIcon),
   git: logo(gitIcon),
@@ -113,6 +126,8 @@ const technologyIcons: Record<TechnologyId, ReactNode> = {
   pygame: logo(pygameIcon),
   tkinter: logo(tkinterIcon),
   "computer-graphics": symbol(Cuboid),
+  "image-processing": symbol(Image),
+  mathematics: symbol(Sigma),
   "rendering-3d": symbol(Box),
   "react-native": logo(reactNativeIcon),
   typescript: logo(typescriptIcon),

@@ -49,7 +49,7 @@ export interface ReadingScene {
 export interface ProjectVersion {
   id: string
   title: string
-  author: string
+  author?: string
   synopsis: string
   technologies: ProjectTechnology[]
   scenes: ReadingScene[]
@@ -217,8 +217,11 @@ const css =
   ".rmc-ghost-b .rmc-foot{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:16px}" +
   ".rmc-ghost-b .rmc-gstats{display:flex;gap:17px}" +
   ".rmc-ghost-b .rmc-gbtn{margin-left:auto}" +
+  ".rmc-title{display:block;width:100%;min-width:0;overflow:hidden;white-space:nowrap;line-height:1.18;letter-spacing:-.02em}" +
+  ".rmc-title>.rmc-inkl,.rmc-title>.rmc-inkd{display:block;min-width:0;overflow:hidden}" +
   ".rmc-t{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:400;letter-spacing:-.02em;line-height:1.18}" +
   ".rmc-t.split-parent{display:block!important;width:100%!important;white-space:nowrap!important}" +
+  ".rmc-title-version{display:block;max-width:100%;min-width:0;margin-block-start:.15em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.68em;font-weight:500;letter-spacing:-.01em}" +
   ".rmc-a{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px;line-height:1.3;margin-top:3px}" +
   ".rmc-ghost-b .rmc-a{margin-top:4px}" +
   ".rmc-syn{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;font-size:13px;line-height:1.5;margin:14px 0 0;color:#76767b;font-weight:400}" +
@@ -232,6 +235,7 @@ const css =
   ".rmc-ink>span{display:block}" +
   ".rmc-ink>.rmc-inkd{position:absolute;left:0;top:0;width:100%}" +
   ".rmc-inkl .rmc-t,.rmc-inkl .rmc-sv{color:#f6f4f0}.rmc-inkd .rmc-t,.rmc-inkd .rmc-sv{color:#141416}" +
+  ".rmc-inkl .rmc-title-version{color:#f6f4f0}.rmc-inkd .rmc-title-version{color:#141416}" +
   ".rmc-inkl .rmc-a{color:rgba(246,244,240,.68)}.rmc-inkd .rmc-a{color:#2a2a2d}" +
   ".rmc-inkl .rmc-sl{color:rgba(246,244,240,.62)}.rmc-inkd .rmc-sl{color:#6a6a6f}" +
   ".rmc-div{background:rgba(255,255,255,.28)}" +
@@ -313,7 +317,8 @@ export default function ReadingMorphCard({
   const isOpen = open ?? (hovered || focusOpen || tapped)
   const isProject = variant === "project"
   const selectedVersion = isProject ? versions.find((version) => version.id === selectedVersionId) ?? versions[0] : undefined
-  const title = selectedVersion?.title ?? defaultTitle
+  const versionTitle = selectedVersion?.title === defaultTitle ? undefined : selectedVersion?.title
+  const title = versionTitle ? `${defaultTitle} · ${versionTitle}` : defaultTitle
   const author = selectedVersion?.author ?? defaultAuthor
   const synopsis = selectedVersion?.synopsis ?? defaultSynopsis
   const technologies = selectedVersion?.technologies ?? defaultTechnologies
@@ -470,7 +475,7 @@ export default function ReadingMorphCard({
     geo.current = {
       // At rest the frame overhangs the card by 1px, so no card colour shows at its rounded edge.
       frame: [{ x: -1, y: -1, w: cr.width + 2, h: cr.height + 2 }, r(q(B, ".rmc-gframe"))],
-      title: [r(q(A, ".rmc-t")), r(q(B, ".rmc-t"))],
+      title: [r(q(A, ".rmc-title")), r(q(B, ".rmc-title"))],
       author: [r(q(A, ".rmc-a")), r(q(B, ".rmc-a"))],
       btn: [r(q(A, ".rmc-gbtn")), r(q(B, ".rmc-gbtn"))],
       stats: pairs,
@@ -531,7 +536,7 @@ export default function ReadingMorphCard({
     const ro = new ResizeObserver(() => measure())
     if (cardRef.current) ro.observe(cardRef.current)
     for (const gh of [ghostA.current, ghostB.current]) {
-    if (gh) gh.querySelectorAll(".rmc-t,.rmc-a,.rmc-gbtn,.rmc-gs,.rmc-syn,.rmc-technologies,.rmc-gframe").forEach((el) => ro.observe(el))
+    if (gh) gh.querySelectorAll(".rmc-title,.rmc-t,.rmc-a,.rmc-gbtn,.rmc-gs,.rmc-syn,.rmc-technologies,.rmc-gframe").forEach((el) => ro.observe(el))
     }
     let alive = true
     const onFonts = () => { if (alive) measure() }
@@ -658,7 +663,9 @@ export default function ReadingMorphCard({
       <div ref={ghostA} className="rmc-ghost rmc-ghost-a" aria-hidden="true">
         <div className="rmc-head">
           <div className="rmc-headtxt">
-            <span className="rmc-t" style={{ fontSize: 25 }}>{title}</span>
+            <span className="rmc-title" style={{ fontSize: 25 }}>
+              <span className="rmc-t">{defaultTitle}</span>
+            </span>
             <span className="rmc-a">{author}</span>
           </div>
           {hasAction && <span className="rmc-gbtn">{resumeLabel}</span>}
@@ -675,7 +682,10 @@ export default function ReadingMorphCard({
       <div ref={ghostB} className="rmc-ghost rmc-ghost-b" aria-hidden="true">
         <div className="rmc-gframe" />
         <div className="rmc-body">
-          <span className="rmc-t" style={{ fontSize: 29 }}>{title}</span>
+          <span className="rmc-title" style={{ fontSize: 29 }}>
+            <span className="rmc-t">{defaultTitle}</span>
+            {versionTitle && <span className="rmc-title-version">· {versionTitle}</span>}
+          </span>
           <span className="rmc-a">{author}</span>
           <p className="rmc-syn">{synopsis}</p>
           {showTechnologies && (
@@ -736,10 +746,10 @@ export default function ReadingMorphCard({
         </div>}
       </div>
 
-      <div className="rmc-live rmc-ink" ref={(el) => { L.title = el }} style={{ zIndex: 2 }} role={isProject ? "heading" : undefined} aria-level={isProject ? 3 : undefined}>
+      <div className="rmc-live rmc-title rmc-ink" ref={(el) => { L.title = el }} style={{ zIndex: 2 }} role={isProject ? "heading" : undefined} aria-level={isProject ? 3 : undefined}>
         <span className="rmc-inkl">
           <SplitText
-            text={title}
+            text={defaultTitle}
             className="rmc-t"
             splitType="chars"
             from={{ opacity: 0, y: 16 }}
@@ -750,10 +760,11 @@ export default function ReadingMorphCard({
             trigger="view"
             textAlign="left"
           />
+          {isOpen && versionTitle && <span className="rmc-title-version">· {versionTitle}</span>}
         </span>
         <span className="rmc-inkd" aria-hidden="true">
           <SplitText
-            text={title}
+            text={defaultTitle}
             className="rmc-t"
             splitType="chars"
             from={{ opacity: 0, y: 16 }}
@@ -764,6 +775,7 @@ export default function ReadingMorphCard({
             trigger="view"
             textAlign="left"
           />
+          {isOpen && versionTitle && <span className="rmc-title-version">· {versionTitle}</span>}
         </span>
       </div>
       <div className="rmc-live rmc-ink" ref={(el) => { L.author = el }} style={{ zIndex: 2 }}>

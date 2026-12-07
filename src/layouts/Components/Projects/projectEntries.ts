@@ -1,20 +1,23 @@
-import contagemResult from '../../../assets/projects/algorithms/contagem-result.jpg'
-import intensidadeResult from '../../../assets/projects/algorithms/intensidade-result.jpg'
-import watershedResult from '../../../assets/projects/algorithms/watershed-result.png'
-import marrResult from '../../../assets/projects/algorithms/marr-result.png'
-import boxResult from '../../../assets/projects/algorithms/box-result.png'
-import otsuResult from '../../../assets/projects/algorithms/otsu-result.png'
-import freemanResult from '../../../assets/projects/algorithms/freeman-result.png'
-import desktopResult from '../../../assets/projects/algorithms/desktop-result.png'
+
+// import desktopResult from '../../../assets/projects/algorithms/desktop-result.png'
+
 // Importação da imagens do Aliare Engine
 import aliareEngineLogo from '../../../assets/projects/aliareEngine/aliareEngineLogoPng.png'
 
 // Importação do software render em Scratch
-import scratchRenderImage from '../../../assets/projects/softwareRenderScratch/objectPlotScratch.png'
-import scratchRenderImage2 from '../../../assets/projects/softwareRenderScratch/objectPlotScratch2.png'
-import scratchRenderImage3 from '../../../assets/projects/softwareRenderScratch/objectPlotScratch3.png'
-import scratchRenderImage4 from '../../../assets/projects/softwareRenderScratch/objectPlotScratch4.png'
-import cannyResult from '../../../assets/projects/algorithms/canny-result.png'
+import softwareRenderScratch from '../../../assets/projects/softwareRenderScratch/softwareRenderScratch.png'
+import softwareRenderScratch2 from '../../../assets/projects/softwareRenderScratch/softwareRenderScratch2.png'
+import softwareRenderScratch3 from '../../../assets/projects/softwareRenderScratch/softwareRenderScratch3.png'
+import softwareRenderScratch4 from '../../../assets/projects/softwareRenderScratch/softwareRenderScratch4.png'
+
+// Importação do software render em Tkinter
+import softwareRenderTkinter from '../../../assets/projects/softwareRenderTkinter/softwareRenderTkinter.png'
+import softwareRenderTkinter2 from '../../../assets/projects/softwareRenderTkinter/softwareRenderTkinter2.png'
+import softwareRenderTkinter3 from '../../../assets/projects/softwareRenderTkinter/softwareRenderTkinter3.png'
+
+// Importação do Lumus Finances
+import lumusFinancesImage from '../../../assets/projects/lumusFinances/lumus.png'
+import lumusFinancesImage2 from '../../../assets/projects/lumusFinances/lumus2.png'
 
 // Importação do projeto Pratify
 import pratifyImage from '../../../assets/projects/pratify/logoPratify.png'
@@ -28,22 +31,55 @@ import geoOpsImage from '../../../assets/projects/geoOps/geoOps.png'
 import geoOpsImage2 from '../../../assets/projects/geoOps/geoOps2.png'
 import geoOpsImage3 from '../../../assets/projects/geoOps/geoOps3.png'
 
-// Imagens dos novos repositórios
-import fileSystemImage from '../../../assets/projects/repository-previews/sistema-de-arquivos.png'
-import loveLanguageImage from '../../../assets/projects/repository-previews/linguagem-do-amor.png'
-import fuzzyComputerImage from '../../../assets/projects/repository-previews/sistema-fuzzy.png'
-import tabuSearchImage from '../../../assets/projects/repository-previews/caixeiro-viajante.png'
-import tabuGraphImage from '../../../assets/projects/repository-previews/caixeiro-viajante-grafo.png'
-import fillPolyImage from '../../../assets/projects/repository-previews/fill-poly.png'
-import fillPolyVerticesImage from '../../../assets/projects/repository-previews/fill-poly-vertices.png'
-import binaryGeneticImage from '../../../assets/projects/repository-previews/algoritmo-genetico-binario.png'
-import fat16ReaderImage from '../../../assets/projects/repository-previews/fat16.png'
-import numericalMethodsImage from '../../../assets/projects/repository-previews/metodos-numericos.png'
-import trapezoidImage from '../../../assets/projects/repository-previews/regra-do-trapezio.png'
-import lagrangeImage from '../../../assets/projects/repository-previews/interpolacao-lagrange.png'
-import newtonInterpolationImage from '../../../assets/projects/repository-previews/interpolacao-newton.png'
-import matrixCacheImage from '../../../assets/projects/repository-previews/memoria-cache.png'
-import parallelFibonacciImage from '../../../assets/projects/repository-previews/fibonacci-paralelizado.png'
+// Importação do projeto de algoritmos para manipulação de imagens
+// -> Freeman Chain
+import freemanAlgorithmImage from '../../../assets/projects/algorithmsImageProcessing/freemanChain/freemanChain.jpeg'
+import freemanAlgorithmImage2 from '../../../assets/projects/algorithmsImageProcessing/freemanChain/freemanChain2.jpg'
+
+// -> Otsu
+import otsuAlgorithmImage from '../../../assets/projects/algorithmsImageProcessing/otsu/otsu.png'
+import otsuAlgorithmImage2 from '../../../assets/projects/algorithmsImageProcessing/otsu/otsu2.png'
+
+// -> Canny
+import cannyAlgorithmImage from '../../../assets/projects/algorithmsImageProcessing/canny/canny.png'
+
+// -> Box filter
+import boxFilterAlgorithmImage from '../../../assets/projects/algorithmsImageProcessing/boxFilter/boxFilter.jpeg'
+import boxFilterAlgorithmImage2 from '../../../assets/projects/algorithmsImageProcessing/boxFilter/boxFilter2.jpeg'
+
+// -> Marr-Hildreth
+import marrHildrethAlgorithmImage from '../../../assets/projects/algorithmsImageProcessing/marrHildreth/marrHildreth.jpeg'
+import marrHildrethAlgorithmImage2 from '../../../assets/projects/algorithmsImageProcessing/marrHildreth/marrHildreth2.jpeg'
+
+// -> Contagem de objetos
+import countingAlgorithmImage from '../../../assets/projects/algorithmsImageProcessing/countObjects/countObjects.jpg'
+
+// -> Watershed
+import watershedAlgorithmImage from '../../../assets/projects/algorithmsImageProcessing/watershed/watershed.jpeg'
+
+// -> Intensidade
+import intensityAlgorithmImage from '../../../assets/projects/algorithmsImageProcessing/intensity/intensity.jpeg'
+
+
+// Importação do projeto de algoritmos para manipulação de matrizes
+// -> Strassen
+import strassenAlgorithmImage from '../../../assets/projects/algorithmsMatrixProcessing/strassen/strassen.jpeg'
+
+// -> Karatsuba
+import karatsubaAlgorithmImage from '../../../assets/projects/algorithmsMatrixProcessing/karatsuba/karatsuba.jpeg'
+
+// Importação do Fuzzy Computer Score
+import fuzzyAlgorithmImage from '../../../assets/projects/fuzzyComputerScore/fuzzyComputerScore.jpeg'
+
+// Importação do File System
+import fileSystemAlgorithmImage from '../../../assets/projects/fileSystem/fileSystem.jpg'
+
+// Importação do Eternal Light
+import eternalLightAlgorithmImage from '../../../assets/projects/eternalLight/eternalLight.png'
+
+// Importação do Fill Poly
+import fillPolyAlgorithmImage from '../../../assets/projects/fillPoly/fillPoly.png'
+import fillPolyAlgorithmImage2 from '../../../assets/projects/fillPoly/fillPoly2.png'
 
 
 import type { ProjectTechnology } from '../../../shared/components/iconVisualizer/TechnologyIconVisualizer'
@@ -93,6 +129,7 @@ export const projectEntries: PortfolioProject[] = [
 		technologies: [
 			{ id: 'java', label: 'Java' },
 			{ id: 'spring-boot', label: 'Spring Boot' },
+			{ id: 'ai', label: 'Inteligência Artificial' },
 			{ id: 'http-client', label: 'HttpClient' },
 			{ id: 'docker', label: 'Docker' },
 			{ id: 'git', label: 'Git' },
@@ -106,77 +143,79 @@ export const projectEntries: PortfolioProject[] = [
 		]
 	},
 
+	// Projeto do Lumus Finances
+	{
+		id: 'lumus-finances',
+		title: 'Lumus Finances',
+		category: 'Aplicativo de gestão financeira',
+		description: 'Aplicativo mobile para gerenciamento de finanças pessoais, com funcionalidades de controle de despesas, receitas e relatórios financeiros, com relacionamento entre usuário e suas transações, permitindo uma visão clara e organizada das finanças, sendo direcionado para um controle mais eficiente e consciente dos gastos e receitas pessoais e compartilhadas.',
+		technologies: [
+			{ id: 'react-native', label: 'React Native' },
+			{ id: 'vite', label: 'Vite' },
+			{ id: 'typescript', label: 'TypeScript' },
+			{ id: 'javascript', label: 'JavaScript' },
+			{ id: 'firebase', label: 'Firebase' },
+			{ id: 'tailwind', label: 'Tailwind' },
+			{ id: 'ai', label: 'Inteligência Artificial' },
+			{ id: 'api', label: 'API' },
+		],
+		images: [
+			{ src: lumusFinancesImage, alt: 'Tela inicial do Lumus Finances' },
+			{ src: lumusFinancesImage2, alt: 'Tela de transações do Lumus Finances' },
+		],
+		link: {
+			href: 'https://github.com/gabrielmazz/finances-app',
+			label: 'Ver código'
+		}
+	},
+
 	// Projeto do Software Render
 	{
-		id: 'software-render-scratch',
+		id: 'software-render',
 		title: 'Software Render',
-		category: 'Renderização 3D e wireframe',
-		description: 'Trabalho de Computação Gráfica na UNIOESTE sobre renderização de polígonos 3D. O programa permite desenhar um perfil em 2D e girá-lo em torno de um eixo para gerar e visualizar um modelo 3D em wireframe.',
-		technologies: [
-			{ id: 'python', label: 'Python' },
-			{ id: 'computer-graphics', label: 'Computação Gráfica' },
-			{ id: 'rendering-3d', label: 'Renderização 3D' },
-		],
+		category: '',
+		description: '',
+		technologies: [],
 		images: [],
 		versions: [
 			{
-				id: 'desktop',
-				title: 'Software Render em Tkinter',
-				author: 'Renderização 3D e wireframe',
-				synopsis: 'Aplicativo em Python e Tkinter para criar sólidos por revolução de um perfil 2D e visualizá-los em wireframe.',
-				technologies: [
-					{ id: 'python', label: 'Python' },
-					{ id: 'tkinter', label: 'Tkinter' },
-					{ id: 'shell', label: 'Shell Script' }
-				],
-				scenes: [{ src: desktopResult, alt: 'Ambiente 3D do Software Render desktop' }],
-				link: { href: 'https://github.com/gabrielmazz/software-render', label: 'Ver código' },
-			},
-			{
 				id: 'scratch',
 				title: 'Software Render em Scratch',
-				author: 'Renderização 3D e wireframe',
-				synopsis: 'Primeira versão do renderizador, com visualização em wireframe e importação de modelos OBJ.',
-				technologies: [{ id: 'scratch', label: 'Scratch' }, { id: 'python', label: 'Python' }, { id: 'pygame', label: 'Pygame' }],
+				author: 'Computação Gráfica',
+				synopsis: 'Primeira versão do renderizador, com visualização em wireframe e importação de modelos OBJ. Nesta versão, o programa foi desenvolvido para ser software com interface interativa e dinâmica, permitindo o usuário andar pela cena 3D e visualizar o modelo de diferentes ângulos.',
+				technologies: [
+					{ id: 'scratch', label: 'Scratch' },
+					{ id: 'python', label: 'Python' },
+					{ id: 'pygame', label: 'Pygame' },
+					{ id: 'mathematics', label: 'Matemática' },
+				],
 				scenes: [
-					{ src: scratchRenderImage, alt: 'Exemplo de renderização 3D em Scratch' },
-					{ src: scratchRenderImage2, alt: 'Outro exemplo de renderização 3D em Scratch' },
-					{ src: scratchRenderImage3, alt: 'Mais um exemplo de renderização 3D em Scratch' },
-					{ src: scratchRenderImage4, alt: 'Exemplo final de renderização 3D em Scratch' }
+					{ src: softwareRenderScratch, alt: 'Exemplo de renderização 3D em Scratch' },
+					{ src: softwareRenderScratch2, alt: 'Outro exemplo de renderização 3D em Scratch' },
+					{ src: softwareRenderScratch3, alt: 'Mais um exemplo de renderização 3D em Scratch' },
+					{ src: softwareRenderScratch4, alt: 'Exemplo final de renderização 3D em Scratch' }
 				],
 				link: { href: 'https://github.com/gabrielmazz/software-render-Scratch-', label: 'Ver código' },
 			},
+			{
+				id: 'desktop',
+				title: 'Software Render em Tkinter',
+				author: 'Computação Gráfica',
+				synopsis: 'Aplicativo em Python e Tkinter para criar sólidos por revolução de um perfil 2D e visualizá-los em wireframe. Esse foi o projeto final da disciplina de Computação Gráfica na UNIOESTE.',
+				technologies: [
+					{ id: 'python', label: 'Python' },
+					{ id: 'tkinter', label: 'Tkinter' },
+					{ id: 'shell', label: 'Shell Script' },
+					{ id: 'mathematics', label: 'Matemática' }
+				],
+				scenes: [
+					{ src: softwareRenderTkinter, alt: 'Ambiente 3D do Software Render desktop' },
+					{ src: softwareRenderTkinter2, alt: 'Outro ambiente 3D do Software Render desktop' },
+					{ src: softwareRenderTkinter3, alt: 'Mais um ambiente 3D do Software Render desktop' }
+				],
+				link: { href: 'https://github.com/gabrielmazz/software-render', label: 'Ver código' },
+			},
 		],
-	},
-
-	// Projetos de algoritmos para manipulação de imagens
-	{
-		id: 'algoritmos-python',
-		title: 'Algoritmos para manipulação de imagens',
-		category: 'Processamento de imagens com diferentes algoritmos de detecção de bordas, segmentação e contagem de objetos',
-		description: 'Coleção de implementações em Python para detecção de bordas, segmentação de imagens, contagem de objetos e multiplicação de números e matrizes.',
-		technologies: [{ id: 'python', label: 'Python' }],
-		images: [],
-		versions: ([
-			['Algoritmo-da-Cadeia-de-Freeman', 'Cadeia de Freeman', 'Codifica o contorno de objetos pela sequência de direções entre pixels vizinhos.', freemanResult],
-			['Algoritmo-de-Otsu', 'Otsu', 'Calcula um limiar automático para separar regiões claras e escuras de uma imagem.', otsuResult],
-			['Algoritmo-de-Canny', 'Canny', 'Detecta bordas usando suavização, gradientes e limiares de intensidade.', cannyResult],
-			['Algoritmo-Filtro-Box', 'Filtro Box', 'Suaviza a imagem substituindo cada pixel pela média de sua vizinhança.', boxResult],
-			['Algoritmo-de-Marr-Hildreth', 'Marr–Hildreth', 'Detecta bordas a partir de cruzamentos por zero do Laplaciano da imagem suavizada.', marrResult],
-			['Algoritmo-Contar-Objeto', 'Contagem de objetos', 'Identifica regiões da imagem para contar os objetos presentes.', contagemResult],
-			['Algoritmo-de-Watershed', 'Watershed', 'Segmenta a imagem em regiões usando o princípio das bacias hidrográficas.', watershedResult],
-			['Algoritmo-de-Intensidade', 'Intensidade', 'Processa os valores de intensidade dos pixels de uma imagem.', intensidadeResult],
-			['Algoritmo-de-Strassen', 'Strassen', 'Multiplica matrizes usando divisão e conquista para reduzir as multiplicações entre blocos.', null],
-			['Algoritmo-de-Karatsuba', 'Karatsuba', 'Multiplica inteiros por divisão e conquista para reduzir o número de multiplicações.', null],
-		] as const).map(([id, title, synopsis, image], index): ProjectVersion => ({
-			id,
-			title,
-			author: index < 8 ? 'Processamento de imagens' : 'Algoritmos de multiplicação',
-			synopsis,
-			technologies: [{ id: 'python', label: 'Python' }],
-			scenes: image ? [{ src: image, alt: 'Resultado do algoritmo de ' + title }] : [],
-			link: { href: `https://github.com/gabrielmazz/${id}`, label: 'Ver código' },
-		})),
 	},
 
 	// Projeto Pratify
@@ -187,8 +226,11 @@ export const projectEntries: PortfolioProject[] = [
 		description: 'O Pratify é um aplicativo desenvolvido para auxiliar nutricionistas na criação de cardápios personalizados para seus pacientes. Com uma interface intuitiva e recursos avançados, o aplicativo permite que os profissionais de nutrição selecionem alimentos, ajustem porções e criem planos alimentares de forma eficiente e prática.',
 		technologies: [
 			{ id: 'react-native', label: 'React Native' },
+			{ id: 'vite', label: 'Vite' },
 			{ id: 'typescript', label: 'TypeScript' },
 			{ id: 'javascript', label: 'JavaScript' },
+			{ id: 'tailwind', label: 'Tailwind' },
+			{ id: 'ai', label: 'Inteligência Artificial' },
 			{ id: 'csharp', label: 'C#' },
 			{ id: 'docker', label: 'Docker' },
 			{ id: 'shell', label: 'Shell Script' },
@@ -209,10 +251,12 @@ export const projectEntries: PortfolioProject[] = [
 		category: 'Base de dados de animes',
 		description: 'O Anime Database é um projeto desenvolvido para criar uma base de dados completa sobre animes, incluindo informações sobre personagens, episódios, estúdios e mais. O objetivo do projeto é fornecer uma referência abrangente para fãs de animes e desenvolvedores que desejam criar aplicativos relacionados a essa cultura.',
 		technologies: [
-			{ id: 'python', label: 'Python' },
-			{ id: 'sql', label: 'SQL' },
-			{ id: 'docker', label: 'Docker' },
-			{ id: 'shell', label: 'Shell Script' },
+			{ id: 'react-native', label: 'React Native' },
+			{ id: 'vite', label: 'Vite' },
+			{ id: 'typescript', label: 'TypeScript' },
+			{ id: 'tailwind', label: 'Tailwind' },
+			{ id: 'ai', label: 'Inteligência Artificial' },
+			{ id: 'api', label: 'API' },
 		],
 		images: [
 			{ src: animeDatabaseImage, alt: 'Wallpaper do Anime Database' },
@@ -220,6 +264,26 @@ export const projectEntries: PortfolioProject[] = [
 		],
 		link: {
 			href: 'https://github.com/gabrielmazz/anime-database',
+			label: 'Ver código'
+		}
+	},
+
+	// Projeto do Eternal Light - RPG de mesa
+	{
+		id: 'eternal-light',
+		title: 'Eternal Light - RPG de mesa',
+		category: 'Inteligência Artificial',
+		description: 'Este programa tem como objetivo simular um RPG de Mesa, como o Roll20 e o Dnd 5e, utilizando técnicas de inteligência artificial com máquina de estado.',
+		technologies: [
+			{ id: 'python', label: 'Python' },
+			{ id: 'pygame', label: 'Pygame' },
+			{ id: 'ai', label: 'Inteligência Artificial' },
+		],
+		images: [
+			{ src: eternalLightAlgorithmImage, alt: 'Prévia do repositório Sistema de arquivos no GitHub' }
+		],
+		link: {
+			href: 'https://github.com/gabrielmazz/eternal_light-rpg-de-mesa',
 			label: 'Ver código'
 		}
 	},
@@ -233,10 +297,12 @@ export const projectEntries: PortfolioProject[] = [
 		technologies: [
 			{ id: 'vue', label: 'Vue' },
 			{ id: 'vite', label: 'Vite' },
-			{ id: 'leaflet', label: 'Leaflet' },
-			{ id: 'tailwind', label: 'Tailwind' },
 			{ id: 'java', label: 'Java' },
 			{ id: 'spring-boot', label: 'Spring Boot' },
+			{ id: 'ai', label: 'Inteligência Artificial' },
+			{ id: 'leaflet', label: 'Leaflet' },
+			{ id: 'tailwind', label: 'Tailwind' },
+			{ id: 'api', label: 'API' },
 			{ id: 'osmr', label: 'OSMR' },
 			{ id: 'openstreetmap', label: 'OpenStreetMap' },
 			{ id: 'carto', label: 'CARTO' },
@@ -252,57 +318,7 @@ export const projectEntries: PortfolioProject[] = [
 		}
 	},
 
-	{
-		id: 'file-system',
-		title: 'Sistema de arquivos',
-		category: 'Sistemas operacionais',
-		description: 'Implementação em C de um sistema de arquivos com operações acessadas por um menu e executadas sobre uma imagem de disco.',
-		technologies: [{ id: 'c', label: 'C' }],
-		images: [{ src: fileSystemImage, alt: 'Prévia do repositório Sistema de arquivos no GitHub' }],
-		link: {
-			href: 'https://github.com/gabrielmazz/sistema-de-arquivos',
-			label: 'Ver código'
-		}
-	},
-	{
-		id: 'love-language-compiler',
-		title: 'Linguagem do Amor',
-		category: 'Linguagens e compiladores',
-		description: 'Criação de uma linguagem de programação com compilador, incluindo analisadores léxico, sintático e semântico.',
-		technologies: [{ id: 'python', label: 'Python' }],
-		images: [{ src: loveLanguageImage, alt: 'Autômato finito usado no compilador da Linguagem do Amor' }],
-		link: {
-			href: 'https://github.com/gabrielmazz/linguagem-do-amor-compiladores-',
-			label: 'Ver código'
-		}
-	},
-	{
-		id: 'fuzzy-computer-score',
-		title: 'Sistema fuzzy para pontuação de computador',
-		category: 'Inteligência artificial e lógica fuzzy',
-		description: 'Sistema de inferência fuzzy que combina características de CPU e GPU para estimar uma pontuação para o computador.',
-		technologies: [{ id: 'python', label: 'Python' }],
-		images: [{ src: fuzzyComputerImage, alt: 'Prévia do repositório Sistema Fuzzy no GitHub' }],
-		link: {
-			href: 'https://github.com/gabrielmazz/Sistema-Fuzzy---Pontuacao-sobre-um-computador',
-			label: 'Ver código'
-		}
-	},
-	{
-		id: 'tabu-search-tsp',
-		title: 'Caixeiro-viajante com busca tabu',
-		category: 'Otimização combinatória',
-		description: 'Implementação em Python da Busca Tabu para procurar rotas de menor custo no Problema do Caixeiro Viajante.',
-		technologies: [{ id: 'python', label: 'Python' }],
-		images: [
-			{ src: tabuSearchImage, alt: 'Saída da busca tabu com os caminhos e custos encontrados' },
-			{ src: tabuGraphImage, alt: 'Grafo usado no problema do caixeiro-viajante' },
-		],
-		link: {
-			href: 'https://github.com/gabrielmazz/Problema-do-caixeiro-viajante-com-busca-tabu',
-			label: 'Ver código'
-		}
-	},
+	// Algoritmo do Fill Poly
 	{
 		id: 'fill-poly',
 		title: 'Fill Poly',
@@ -310,110 +326,237 @@ export const projectEntries: PortfolioProject[] = [
 		description: 'Aplicativo em Python para preencher polígonos e interpolar cores entre seus vértices, criando um degradê.',
 		technologies: [
 			{ id: 'python', label: 'Python' },
+			{ id: 'tkinter', label: 'Tkinter' },
+			{ id: 'mathematics', label: 'Matemática' },
 			{ id: 'computer-graphics', label: 'Computação Gráfica' },
 		],
 		images: [
-			{ src: fillPolyImage, alt: 'Polígono preenchido com interpolação de cores pelo algoritmo Fill Poly' },
-			{ src: fillPolyVerticesImage, alt: 'Vértices coloridos usados para preencher um polígono' },
+			{ src: fillPolyAlgorithmImage, alt: 'Polígono preenchido com interpolação de cores pelo algoritmo Fill Poly' },
+			{ src: fillPolyAlgorithmImage2, alt: 'Vértices coloridos usados para preencher um polígono' },
 		],
 		link: {
 			href: 'https://github.com/gabrielmazz/fill-poly-python',
 			label: 'Ver código'
 		}
 	},
+
+	// Projetos de algoritmos para manipulação de imagens
 	{
-		id: 'binary-genetic-algorithm',
-		title: 'Algoritmo genético binário',
-		category: 'Otimização combinatória',
-		description: 'Algoritmo genético com codificação binária, seleção por ranking, cruzamento em dois pontos, mutação por inversão e elitismo.',
-		technologies: [{ id: 'python', label: 'Python' }],
-		images: [{ src: binaryGeneticImage, alt: 'Prévia do repositório Algoritmo Genético Binário no GitHub' }],
-		link: {
-			href: 'https://github.com/gabrielmazz/algoritmo-genetico-binario',
-			label: 'Ver código'
-		}
-	},
-	{
-		id: 'fat16-reader',
-		title: 'Leitor de sistema de arquivos FAT16',
-		category: 'Sistemas operacionais',
-		description: 'Programa em C que lê o boot record e o diretório raiz de uma imagem FAT16 e exibe informações sobre setores, arquivos e diretórios.',
-		technologies: [{ id: 'c', label: 'C' }],
-		images: [{ src: fat16ReaderImage, alt: 'Prévia do repositório Leitor de sistema de arquivos FAT16 no GitHub' }],
-		link: {
-			href: 'https://github.com/gabrielmazz/Leitor-de-sistema-de-arquivos-FAT16',
-			label: 'Ver código'
-		}
-	},
-	{
-		id: 'numerical-methods',
-		title: 'Métodos numéricos',
-		category: 'Integração e interpolação',
-		description: 'Implementações para integração pelas regras de Simpson e do Trapézio e interpolação pelos métodos de Lagrange e Newton.',
-		technologies: [{ id: 'python', label: 'Python' }],
-		images: [{ src: numericalMethodsImage, alt: 'Prévia da implementação da Regra de Simpson no GitHub' }],
+		id: 'algoritmos-python',
+		title: 'Algoritmos para manipulação de imagens',
+		category: '',
+		description: '',
+		technologies: [],
+		images: [],
 		versions: [
 			{
-				id: 'regra-de-simpson',
-				title: 'Regra de Simpson',
-				author: 'Integração numérica',
-				synopsis: 'Aproxima o valor de uma integral definida usando a regra de Simpson 1/3.',
-				technologies: [{ id: 'python', label: 'Python' }],
-				scenes: [{ src: numericalMethodsImage, alt: 'Prévia da implementação da Regra de Simpson no GitHub' }],
-				link: { href: 'https://github.com/gabrielmazz/regra_de_simpson', label: 'Ver código' },
+				id: 'freeman-chain',
+				title: 'Cadeia de Freeman',
+				author: 'Processamento de imagens',
+				synopsis: 'Codifica o contorno de objetos pela sequência de direções entre pixels vizinhos.',
+				technologies: [
+					{ id: 'python', label: 'Python' },
+					{ id: 'image-processing', label: 'Processamento de imagens' },
+					{ id: 'computer-graphics', label: 'Computação Gráfica' }
+				],
+				scenes: [
+					{ src: freemanAlgorithmImage, alt: 'Resultado do algoritmo de Cadeia de Freeman' },
+					{ src: freemanAlgorithmImage2, alt: 'Outro resultado do algoritmo de Cadeia de Freeman' }
+				],
+				link: { href: 'https://github.com/gabrielmazz/Algoritmo-da-Cadeia-de-Freeman', label: 'Ver código' },
 			},
+
 			{
-				id: 'regra-do-trapezio',
-				title: 'Regra do Trapézio',
-				author: 'Integração numérica',
-				synopsis: 'Aproxima o valor de uma integral definida somando áreas de trapézios.',
-				technologies: [{ id: 'python', label: 'Python' }],
-				scenes: [{ src: trapezoidImage, alt: 'Prévia da implementação da Regra do Trapézio no GitHub' }],
-				link: { href: 'https://github.com/gabrielmazz/regra_do_trapezio', label: 'Ver código' },
+				id: 'otsu',
+				title: 'Otsu',
+				author: 'Processamento de imagens',
+				synopsis: 'Calcula um limiar automático para separar regiões claras e escuras de uma imagem.',
+				technologies: [
+					{ id: 'python', label: 'Python' },
+					{ id: 'image-processing', label: 'Processamento de imagens' },
+					{ id: 'computer-graphics', label: 'Computação Gráfica' }
+				],
+				scenes: [
+					{ src: otsuAlgorithmImage, alt: 'Resultado do algoritmo de Otsu' },
+					{ src: otsuAlgorithmImage2, alt: 'Outro resultado do algoritmo de Otsu' }
+				],
+				link: { href: 'https://github.com/gabrielmazz/Algoritmo-de-Otsu', label: 'Ver código' },
 			},
+
 			{
-				id: 'lagrange-polinomio',
-				title: 'Interpolação de Lagrange',
-				author: 'Interpolação polinomial',
-				synopsis: 'Gera um polinômio interpolador de Lagrange a partir de pontos informados.',
-				technologies: [{ id: 'python', label: 'Python' }],
-				scenes: [{ src: lagrangeImage, alt: 'Prévia da implementação da Interpolação de Lagrange no GitHub' }],
-				link: { href: 'https://github.com/gabrielmazz/lagrange_polinomio', label: 'Ver código' },
+				id: 'canny',
+				title: 'Canny',
+				author: 'Processamento de imagens',
+				synopsis: 'Detecta bordas usando suavização, gradientes e limiares de intensidade.',
+				technologies: [
+					{ id: 'python', label: 'Python' },
+					{ id: 'image-processing', label: 'Processamento de imagens' },
+					{ id: 'computer-graphics', label: 'Computação Gráfica' }
+				],
+				scenes: [
+					{ src: cannyAlgorithmImage, alt: 'Resultado do algoritmo de Canny' }
+				],
+				link: { href: 'https://github.com/gabrielmazz/Algoritmo-de-Canny', label: 'Ver código' },
 			},
+
 			{
-				id: 'interpolador-newton',
-				title: 'Interpolação de Newton',
-				author: 'Interpolação polinomial',
-				synopsis: 'Gera um polinômio interpolador de Newton a partir de pontos informados.',
-				technologies: [{ id: 'python', label: 'Python' }],
-				scenes: [{ src: newtonInterpolationImage, alt: 'Prévia da implementação da Interpolação de Newton no GitHub' }],
-				link: { href: 'https://github.com/gabrielmazz/interpolador_newton', label: 'Ver código' },
+				id: 'box-filter',
+				title: 'Filtro Box',
+				author: 'Processamento de imagens',
+				synopsis: 'Suaviza a imagem substituindo cada pixel pela média de sua vizinhança.',
+				technologies: [
+					{ id: 'python', label: 'Python' },
+					{ id: 'image-processing', label: 'Processamento de imagens' },
+					{ id: 'computer-graphics', label: 'Computação Gráfica' }
+				],
+				scenes: [
+					{ src: boxFilterAlgorithmImage, alt: 'Resultado do algoritmo de Filtro Box' },
+					{ src: boxFilterAlgorithmImage2, alt: 'Outro resultado do algoritmo de Filtro Box' }
+				],
+				link: { href: 'https://github.com/gabrielmazz/Algoritmo-Filtro-Box', label: 'Ver código' },
 			},
+
+			{
+				id: 'marr-hildreth',
+				title: 'Marr–Hildreth',
+				author: 'Processamento de imagens',
+				synopsis: 'Detecta bordas a partir de cruzamentos por zero do Laplaciano da imagem suavizada.',
+				technologies: [
+					{ id: 'python', label: 'Python' },
+					{ id: 'image-processing', label: 'Processamento de imagens' },
+					{ id: 'computer-graphics', label: 'Computação Gráfica' }
+				],
+				scenes: [
+					{ src: marrHildrethAlgorithmImage, alt: 'Resultado do algoritmo de Marr–Hildreth' },
+					{ src: marrHildrethAlgorithmImage2, alt: 'Outro resultado do algoritmo de Marr–Hildreth' }
+				],
+				link: { href: 'https://github.com/gabrielmazz/Algoritmo-de-Marr-Hildreth', label: 'Ver código' },
+			},
+
+			{
+				id: 'contagem-de-objetos',
+				title: 'Contagem de objetos',
+				author: 'Processamento de imagens',
+				synopsis: 'Identifica regiões da imagem para contar os objetos presentes.',
+				technologies: [
+					{ id: 'python', label: 'Python' },
+					{ id: 'image-processing', label: 'Processamento de imagens' },
+					{ id: 'computer-graphics', label: 'Computação Gráfica' }
+				],
+				scenes: [
+					{ src: countingAlgorithmImage, alt: 'Resultado do algoritmo de Contagem de objetos' }
+				],
+				link: { href: 'https://github.com/gabrielmazz/Algoritmo-Contar-Objeto', label: 'Ver código' },
+			},
+
+			{
+				id: 'watershed',
+				title: 'Watershed',
+				author: 'Processamento de imagens',
+				synopsis: 'Segmenta a imagem em regiões usando o princípio das bacias hidrográficas.',
+				technologies: [
+					{ id: 'python', label: 'Python' },
+					{ id: 'image-processing', label: 'Processamento de imagens' },
+					{ id: 'computer-graphics', label: 'Computação Gráfica' }
+				],
+				scenes: [
+					{ src: watershedAlgorithmImage, alt: 'Resultado do algoritmo de Watershed' }
+				],
+				link: { href: 'https://github.com/gabrielmazz/Algoritmo-Watershed', label: 'Ver código' },
+			},
+
+			{
+				id: 'intensidade',
+				title: 'Intensidade',
+				author: 'Processamento de imagens',
+				synopsis: 'Processa os valores de intensidade dos pixels de uma imagem.',
+				technologies: [
+					{ id: 'python', label: 'Python' },
+					{ id: 'image-processing', label: 'Processamento de imagens' },
+					{ id: 'computer-graphics', label: 'Computação Gráfica' }
+				],
+				scenes: [
+					{ src: intensityAlgorithmImage, alt: 'Resultado do algoritmo de Intensidade' }
+				],
+				link: { href: 'https://github.com/gabrielmazz/Algoritmo-de-Intensidade', label: 'Ver código' },
+			},
+		]
+	},
+
+	// Algoritmos de manipulações de matrizes
+	{
+		id: 'algoritmos-matrizes',
+		title: 'Algoritmos para manipulação de matrizes',
+		category: '',
+		description: '',
+		technologies: [],
+		images: [],
+		versions: [
+			{
+				id: 'strassen',
+				title: 'Strassen',
+				author: 'Projeto de Análise e Algoritmos',
+				synopsis: 'Algoritmo para multiplicação de matrizes com complexidade assintótica melhor que o algoritmo padrão.',
+				technologies: [
+					{ id: 'python', label: 'Python' },
+					{ id: 'mathematics', label: 'Matemática' },
+				],
+				scenes: [
+					{ src: strassenAlgorithmImage, alt: 'Resultado do algoritmo de Strassen' }
+				],
+				link: { href: 'https://github.com/gabrielmazz/Algoritmo-Strassen', label: 'Ver código' },
+			},
+
+			{
+				id: 'karatsuba',
+				title: 'Karatsuba',
+				author: 'Projeto de Análise e Algoritmos',
+				synopsis: 'Algoritmo para multiplicação de números inteiros com complexidade assintótica melhor que o algoritmo padrão.',
+				technologies: [
+					{ id: 'python', label: 'Python' },
+					{ id: 'mathematics', label: 'Matemática' },
+				],
+				scenes: [
+					{ src: karatsubaAlgorithmImage, alt: 'Resultado do algoritmo de Karatsuba' }
+				],
+				link: { href: 'https://github.com/gabrielmazz/Algoritmo-Karatsuba', label: 'Ver código' },
+			}
+		]
+	},
+
+	// Algoritmo de Fuzzy Computer Score
+	{
+		id: 'fuzzy-computer-score',
+		title: 'Sistema fuzzy para pontuação de computador',
+		category: 'Inteligência artificial e lógica fuzzy',
+		description: 'Sistema de inferência fuzzy que combina características de CPU e GPU para estimar uma pontuação para o computador.',
+		technologies: [
+			{ id: 'python', label: 'Python' },
+			{ id: 'ai', label: 'Lógica Fuzzy' },
 		],
-	},
-	{
-		id: 'matrix-cache',
-		title: 'Memória cache e multiplicação de matrizes',
-		category: 'Organização e arquitetura de computadores',
-		description: 'Programa em C para comparar multiplicações de matrizes, incluindo a versão com a segunda matriz transposta, e observar os efeitos de cache.',
-		technologies: [{ id: 'c', label: 'C' }],
-		images: [{ src: matrixCacheImage, alt: 'Prévia do repositório Memória Cache e Multiplicação de Matrizes no GitHub' }],
+		images: [
+			{ src: fuzzyAlgorithmImage, alt: 'Sistema Fuzzy' }
+		],
 		link: {
-			href: 'https://github.com/gabrielmazz/Memoria-CACHE---Multiplicacao-de-Matrizes',
+			href: 'https://github.com/gabrielmazz/Sistema-Fuzzy---Pontuacao-sobre-um-computador',
 			label: 'Ver código'
 		}
 	},
+
+	// Algoritmo do Sistema de Arquivos
 	{
-		id: 'parallel-fibonacci',
-		title: 'Fibonacci recursivo paralelizado',
-		category: 'Programação paralela',
-		description: 'Implementação recursiva de Fibonacci em C com paralelismo usando diretivas do OpenMP.',
+		id: 'file-system',
+		title: 'Sistema de arquivos',
+		category: 'Sistemas operacionais',
+		description: 'Implementação em C de um sistema de arquivos com operações acessadas por um menu e executadas sobre uma imagem de disco.',
 		technologies: [{ id: 'c', label: 'C' }],
-		images: [{ src: parallelFibonacciImage, alt: 'Prévia do repositório Fibonacci recursivo paralelizado no GitHub' }],
+		images: [{ src: fileSystemAlgorithmImage, alt: 'Prévia do repositório Sistema de arquivos no GitHub' }],
 		link: {
-			href: 'https://github.com/gabrielmazz/Fibonnaci-recursivo-paralelizado',
+			href: 'https://github.com/gabrielmazz/sistema-de-arquivos',
 			label: 'Ver código'
 		}
-	}
+	},
+
+	
 
 ]

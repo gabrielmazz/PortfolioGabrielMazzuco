@@ -39,11 +39,10 @@
 }
 
 .rmc-card--project .rmc-t {
-	display: -webkit-box;
-	-webkit-box-orient: vertical;
-	-webkit-line-clamp: 2;
-	white-space: normal;
-	overflow-wrap: anywhere;
+	display: block;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
 	font-weight: 600;
 }
 
