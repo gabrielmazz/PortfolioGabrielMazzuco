@@ -8,6 +8,8 @@ import SplitText from '../../shared/components/titles/SplitText/SplitText'
 // Importação dos componentes de Layout
 import HeaderPortfolio from '../../layouts/Header/Header'
 import PortfolioAbout from '../../layouts/Components/About/PortfolioAbout'
+import PortfolioTimeline from '../../layouts/Components/Timeline/PortfolioTimeline'
+import PortfolioProjects from '../../layouts/Components/Projects/PortfolioProjects'
 
 // Importação do Background do React Bits
 import AeroShards from '../../layouts/Backgrounds/AeroShards'
@@ -91,18 +93,19 @@ function HomeScreenPortfolio() {
 										text="Olá, meu nome é Gabriel Mazzuco"
 										className="font-semibold text-center"
 										effect="rise"
-										splitType="words"
-										delay={45}
+										splitType="chars"
+										tag="span"
+										delay={50}
 										duration={1.25}
-										staggerFrom="edges"
-										trigger="load"
+										staggerFrom="start"
+										trigger="view"
 										hoverEffect="lift"
 										loop={false}
+										loopDelay={1.5}
 										mask={false}
 										threshold={0.1}
 										rootMargin="-100px"
 										textAlign="center"
-										tag="span"
 										onLetterAnimationComplete={() => setShowDescription(true)}
 									/>
 								</h2>
@@ -142,22 +145,27 @@ function HomeScreenPortfolio() {
 									effect="rise"
 									from={{ opacity: 0, y: -18 }}
 									to={{ opacity: 1, y: 0 }}
-									splitType="words"
-									delay={35}
-									duration={0.9}
+									splitType="chars"
+									tag="p"
+									delay={50}
+									duration={1.25}
 									staggerFrom="start"
-									trigger="load"
+									trigger="view"
+									hoverEffect="lift"
+									loop={false}
+									loopDelay={1.5}
 									mask={false}
 									threshold={0.1}
 									rootMargin="-100px"
 									textAlign="center"
-									tag="p"
 								/>
 							)}
 						</div>
 					</section>
 				</div>
 				<PortfolioAbout />
+				<PortfolioTimeline />
+				<PortfolioProjects />
 			</main>
 		</>
 	)

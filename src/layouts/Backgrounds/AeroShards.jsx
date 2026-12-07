@@ -2161,7 +2161,7 @@ export default function AeroShards({
         if (event.button !== 0 || prefersReduced() || !s.mouseInteraction) return;
         if (
           event.target instanceof Element &&
-          event.target.closest('a, button, input, textarea, select, label, [role="button"]')
+          event.target.closest('a, button, input, textarea, select, label, [role="button"], [data-aero-shards-ignore]')
         )
           return;
         const hit = local(event);
