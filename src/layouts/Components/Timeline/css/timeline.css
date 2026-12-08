@@ -112,6 +112,11 @@
 	inset-inline-end: clamp(0.875rem, 2.1vw, 2rem);
 }
 
+.portfolio-timeline__details {
+	display: flex;
+	flex-direction: column;
+}
+
 .portfolio-timeline__details h3 {
 	margin-block: 0.35rem 0.65rem;
 	font-family: var(--font-sans);
@@ -122,9 +127,71 @@
 }
 
 .portfolio-timeline__description {
+	margin-block-end: 1rem;
 	color: #3f3e39;
 	font-size: 1rem;
 	line-height: 1.5;
+}
+
+.portfolio-timeline__details-button {
+	align-self: flex-end;
+	min-block-size: 2.75rem;
+	margin-block-start: auto;
+	padding-inline: 0.75rem;
+	background: var(--timeline-ink);
+	color: #fff;
+	font-size: 0.8125rem;
+	font-weight: 600;
+	cursor: pointer;
+}
+
+.portfolio-timeline__details-button:is(:hover, :active) {
+	background: #3b3933;
+}
+
+.portfolio-timeline__details-button:focus-visible {
+	outline: 2px solid currentColor;
+	outline-offset: -4px;
+}
+
+.portfolio-timeline__modal-meta {
+	display: flex;
+	flex-wrap: wrap;
+	align-content: flex-start;
+	justify-content: center;
+	gap: 0.375rem 1rem;
+	margin-block: 0.75rem 1.25rem;
+	min-block-size: 3em;
+	color: #d0d0d0;
+	font-size: 0.75rem;
+	font-weight: 700;
+	letter-spacing: 0.06em;
+	line-height: 1.25;
+	text-transform: uppercase;
+}
+
+.portfolio-timeline__modal-meta[aria-hidden='true'] {
+	visibility: hidden;
+}
+
+@media (max-width: 22rem) {
+	.portfolio-timeline__modal-meta {
+		min-block-size: 4.75em;
+	}
+}
+
+.portfolio-timeline__modal-copy {
+	display: grid;
+	gap: 1.25rem;
+	font-size: clamp(1rem, 1.4vw, 1.125rem);
+	line-height: 1.75;
+	text-align: justify;
+}
+
+.portfolio-timeline__modal-copy > p {
+	display: grid;
+	gap: 1rem;
+	margin: 0;
 }
 
 .portfolio-timeline__controls {
@@ -203,7 +270,7 @@
 	}
 }
 
-@media (prefers-reduced-motion: no-preference) and (height < 38rem) {
+@media (prefers-reduced-motion: no-preference) and (height < 46rem) {
 	.portfolio-timeline__viewport {
 		overflow-x: auto;
 		scrollbar-color: var(--timeline-muted) var(--timeline-rule);
