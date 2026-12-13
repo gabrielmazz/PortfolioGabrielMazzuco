@@ -58,6 +58,7 @@ export interface ProjectVersion {
 
 export interface ReadingMorphCardProps {
   title?: string
+  shortTitle?: string
   author?: string
   synopsis?: string
   stats?: ReadingStat[]
@@ -68,7 +69,7 @@ export interface ReadingMorphCardProps {
   resumeLabel?: string
   onResume?: () => void
   href?: string
-  variant?: "reading" | "project"
+  variant?: "reading" | "project" | "publication"
   /** Force a face: true = light, false = dark. Leave undefined for hover/focus/tap. */
   open?: boolean
   /** Card width; it never grows past its container. */
@@ -282,6 +283,7 @@ type Live = {
 
 export default function ReadingMorphCard({
   title: defaultTitle = "Cinderwake",
+  shortTitle = defaultTitle,
   author: defaultAuthor = "by Tamsin Ardell",
   synopsis: defaultSynopsis = "Sent to carry the last lantern across the ash coast, a ferrywoman follows a light that burns inside the fog itself, toward a shore that remembers everyone who failed to cross, and keeps their names in the tide for whoever comes next.",
   stats = DEFAULT_STATS,
@@ -315,8 +317,9 @@ export default function ReadingMorphCard({
   const [index, setIndex] = React.useState(0)
   const [selectedVersionId, setSelectedVersionId] = React.useState<string>()
   const isOpen = open ?? (hovered || focusOpen || tapped)
-  const isProject = variant === "project"
-  const selectedVersion = isProject ? versions.find((version) => version.id === selectedVersionId) ?? versions[0] : undefined
+  const isPortfolioCard = variant !== "reading"
+  const isPublication = variant === "publication"
+  const selectedVersion = variant === "project" ? versions.find((version) => version.id === selectedVersionId) ?? versions[0] : undefined
   const versionTitle = selectedVersion?.title === defaultTitle ? undefined : selectedVersion?.title
   const title = versionTitle ? `${defaultTitle} · ${versionTitle}` : defaultTitle
   const author = selectedVersion?.author ?? defaultAuthor
@@ -325,9 +328,9 @@ export default function ReadingMorphCard({
   const scenes = selectedVersion?.scenes ?? defaultScenes
   const resumeLabel = selectedVersion?.link.label ?? defaultResumeLabel
   const href = selectedVersion?.link.href ?? defaultHref
-  const showTechnologies = isProject && technologies.length > 0
+  const showTechnologies = isPortfolioCard && technologies.length > 0
   const n = Math.max(scenes.length, 1)
-  const hasAction = !isProject || Boolean(href || onResume)
+  const hasAction = !isPortfolioCard || Boolean(href || onResume)
   const shownStats = stats.filter((s) => !s.restOnly)
 
   // ---- draw one frame from the current spring values ----------------------
@@ -363,8 +366,8 @@ export default function ReadingMorphCard({
       place(L.frame, f)
       L.frame.style.width = f.w + "px"
       L.frame.style.height = f.h + "px"
-      L.frame.style.borderRadius = isProject ? "0" : lerp(R_OUT + 1, R_IN, mf) + "px"
-      if (isProject) L.frame.style.setProperty("--rmc-cover", String(1 - mf))
+      L.frame.style.borderRadius = isPortfolioCard ? "0" : lerp(R_OUT + 1, R_IN, mf) + "px"
+      if (isPortfolioCard) L.frame.style.setProperty("--rmc-cover", String(1 - mf))
     }
     if (L.scrim) L.scrim.style.opacity = String(1 - seg(m, 0, 0.5))
     const ctl = seg(m, 0.9, 1)
@@ -418,7 +421,7 @@ export default function ReadingMorphCard({
       if (!el) return
       const r = at(p, m)
       place(el, r)
-      if (isProject) el.style.width = r.w + 1 + "px"
+      if (isPortfolioCard) el.style.width = r.w + 1 + "px"
       el.style.opacity = String(stats[i] && stats[i].restOnly ? 1 - seg(m, 0, 0.25) : 1)
       ink(el, r, fb)
     })
@@ -443,7 +446,7 @@ export default function ReadingMorphCard({
       L.technologies.style.opacity = String(reveal)
       L.technologies.style.pointerEvents = reveal > 0.6 ? "auto" : "none"
     }
-  }, [isProject, n, stats])
+  }, [isPortfolioCard, n, stats])
 
   // ---- measure both ghost faces ---------------------------------------------
   const measure = React.useCallback(() => {
@@ -586,6 +589,24 @@ export default function ReadingMorphCard({
       <span className="rmc-sl">{s.label}</span>
     </>
   )
+  const displayedTitle = isOpen ? defaultTitle : shortTitle
+  const titleText = isPublication ? (
+    <span className="rmc-t">{displayedTitle}</span>
+  ) : (
+    <SplitText
+      text={displayedTitle}
+      className="rmc-t"
+      splitType="chars"
+      from={{ opacity: 0, y: 16 }}
+      to={{ opacity: 1, y: 0 }}
+      tag="span"
+      delay={35}
+      duration={0.65}
+      trigger="view"
+      textAlign="left"
+    />
+  )
+
   const actionLayers = (
     <>
       <span className="rmc-glass" ref={(el) => { L.glass = el }} />
@@ -598,12 +619,19 @@ export default function ReadingMorphCard({
   return (
     <div
       ref={cardRef}
-      className={["rmc-card", isProject && "rmc-card--project", selectedVersion && "rmc-card--with-repositories", className].filter(Boolean).join(" ")}
+      className={[
+        "rmc-card",
+        isPortfolioCard && "rmc-card--portfolio",
+        variant === "project" && "rmc-card--project",
+        isPublication && "rmc-card--publication",
+        selectedVersion && "rmc-card--with-repositories",
+        className,
+      ].filter(Boolean).join(" ")}
       style={{ width, height }}
       data-aero-shards-ignore
       tabIndex={0}
       role="group"
-      aria-roledescription={isProject ? "projeto" : "book card"}
+      aria-roledescription={{ reading: "book card", project: "projeto", publication: "publicação" }[variant]}
       aria-label={title + ", " + author}
       data-open={isOpen ? "true" : "false"}
       onPointerEnter={(e) => { if (e.pointerType === "mouse") setHovered(true) }}
@@ -611,7 +639,7 @@ export default function ReadingMorphCard({
       onPointerUp={(e) => {
         if (e.pointerType === "mouse") return
         if ((e.target as Element).closest("a, button")) return
-        if (isProject && (e.target === live.current.syn || (e.target as Element).closest(".rmc-technologies"))) return
+        if (isPortfolioCard && (e.target === live.current.syn || (e.target as Element).closest(".rmc-technologies"))) return
         setTapped((v) => !v)
       }}
       onFocus={(e) => {
@@ -632,7 +660,7 @@ export default function ReadingMorphCard({
           setTapped(false)
           return
         }
-        if (isProject && e.target === e.currentTarget && (e.key === "Enter" || e.key === " ")) {
+        if (isPortfolioCard && e.target === e.currentTarget && (e.key === "Enter" || e.key === " ")) {
           e.preventDefault()
           setFocusOpen(true)
         }
@@ -664,7 +692,7 @@ export default function ReadingMorphCard({
         <div className="rmc-head">
           <div className="rmc-headtxt">
             <span className="rmc-title" style={{ fontSize: 25 }}>
-              <span className="rmc-t">{defaultTitle}</span>
+              <span className="rmc-t">{shortTitle}</span>
             </span>
             <span className="rmc-a">{author}</span>
           </div>
@@ -716,7 +744,7 @@ export default function ReadingMorphCard({
             aria-hidden={j === current ? undefined : true}
             width={1536}
             height={1024}
-            loading={isProject ? "lazy" : "eager"}
+            loading={isPortfolioCard ? "lazy" : "eager"}
             decoding="async"
             draggable={false}
             style={{ maxWidth: "none", width: "100%", height: "100%" }}
@@ -724,10 +752,10 @@ export default function ReadingMorphCard({
         ))}
         <div className="rmc-scrim" ref={(el) => { L.scrim = el }} />
         {n > 1 && <div className="rmc-ctl" ref={(el) => { L.ctl = el }} style={{ opacity: 0 }} inert={!isOpen}>
-          <button type="button" className="rmc-arrow" style={{ left: 10 }} aria-label={isProject ? "Imagem anterior" : "Previous scene"} onClick={() => go(-1)} onPointerUp={stop}>
+          <button type="button" className="rmc-arrow" style={{ left: 10 }} aria-label={isPortfolioCard ? "Imagem anterior" : "Previous scene"} onClick={() => go(-1)} onPointerUp={stop}>
             <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><path d="M10 3.5 5.5 8l4.5 4.5" /></svg>
           </button>
-          <button type="button" className="rmc-arrow" style={{ right: 10 }} aria-label={isProject ? "Próxima imagem" : "Next scene"} onClick={() => go(1)} onPointerUp={stop}>
+          <button type="button" className="rmc-arrow" style={{ right: 10 }} aria-label={isPortfolioCard ? "Próxima imagem" : "Next scene"} onClick={() => go(1)} onPointerUp={stop}>
             <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><path d="M6 3.5 10.5 8 6 12.5" /></svg>
           </button>
           <div className="rmc-dots">
@@ -736,7 +764,7 @@ export default function ReadingMorphCard({
                 key={j}
                 type="button"
                 className="rmc-dot"
-                aria-label={isProject ? `Mostrar imagem ${j + 1} de ${n}` : `Show scene ${j + 1} of ${n}`}
+                aria-label={isPortfolioCard ? `Mostrar imagem ${j + 1} de ${n}` : `Show scene ${j + 1} of ${n}`}
                 aria-current={j === current ? "true" : "false"}
                 onClick={() => goTo(j)}
                 onPointerUp={stop}
@@ -746,35 +774,20 @@ export default function ReadingMorphCard({
         </div>}
       </div>
 
-      <div className="rmc-live rmc-title rmc-ink" ref={(el) => { L.title = el }} style={{ zIndex: 2 }} role={isProject ? "heading" : undefined} aria-level={isProject ? 3 : undefined}>
+      <div
+        className="rmc-live rmc-title rmc-ink"
+        ref={(el) => { L.title = el }}
+        style={{ zIndex: 2 }}
+        role={isPortfolioCard ? "heading" : undefined}
+        aria-level={isPortfolioCard ? 3 : undefined}
+        aria-label={isPublication ? title : undefined}
+      >
         <span className="rmc-inkl">
-          <SplitText
-            text={defaultTitle}
-            className="rmc-t"
-            splitType="chars"
-            from={{ opacity: 0, y: 16 }}
-            to={{ opacity: 1, y: 0 }}
-            tag="span"
-            delay={35}
-            duration={0.65}
-            trigger="view"
-            textAlign="left"
-          />
+          {titleText}
           {isOpen && versionTitle && <span className="rmc-title-version">· {versionTitle}</span>}
         </span>
         <span className="rmc-inkd" aria-hidden="true">
-          <SplitText
-            text={defaultTitle}
-            className="rmc-t"
-            splitType="chars"
-            from={{ opacity: 0, y: 16 }}
-            to={{ opacity: 1, y: 0 }}
-            tag="span"
-            delay={35}
-            duration={0.65}
-            trigger="view"
-            textAlign="left"
-          />
+          {titleText}
           {isOpen && versionTitle && <span className="rmc-title-version">· {versionTitle}</span>}
         </span>
       </div>
@@ -786,8 +799,8 @@ export default function ReadingMorphCard({
         className="rmc-live rmc-syn"
         ref={(el) => { L.syn = el }}
         style={{ margin: 0, opacity: 0, zIndex: 1 }}
-        tabIndex={isProject && isOpen ? 0 : undefined}
-        inert={isProject && !isOpen}
+        tabIndex={isPortfolioCard && isOpen ? 0 : undefined}
+        inert={isPortfolioCard && !isOpen}
       >
         {synopsis}
       </p>
