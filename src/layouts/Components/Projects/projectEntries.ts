@@ -184,6 +184,7 @@ export const projectEntries: PortfolioProject[] = [
 					{ id: 'scratch', label: 'Scratch' },
 					{ id: 'python', label: 'Python' },
 					{ id: 'pygame', label: 'Pygame' },
+					{ id: 'numba', label : 'Numba'},
 					{ id: 'mathematics', label: 'Matemática' },
 				],
 				scenes: [

@@ -1,14 +1,19 @@
 import {
   BrainCircuit,
   Box,
+  ChartColumn,
+  ClipboardList,
   Cuboid,
   Database,
+  Gamepad2,
   Image,
   Network,
+  Presentation,
   Route,
   Sigma,
   ShieldCheck,
   Terminal,
+  UserRound,
   WandSparkles,
   Webhook,
   Workflow,
@@ -36,6 +41,9 @@ import tailwindIcon from "@iconify-icons/simple-icons/tailwindcss"
 import openStreetMapIcon from "@iconify-icons/simple-icons/openstreetmap"
 import cartoIcon from "@iconify-icons/simple-icons/carto"
 import firebaseIcon from "@iconify-icons/simple-icons/firebase"
+import numbaIcon from "@iconify-icons/simple-icons/numba"
+import visualBasicIcon from "@iconify-icons/simple-icons/visualbasic"
+import excelIcon from "@iconify-icons/simple-icons/microsoftexcel"
 
 import { IconBar, IconBarItem } from "./IconBar"
 
@@ -46,6 +54,15 @@ export type TechnologyId =
   | "api"
   | "firebase"
   | "ai"
+  | "survey"
+  | "descriptive-statistics"
+  | "machine-learning"
+  | "person"
+  | "vsbasic"
+  | "excel"
+  | "slides"
+  | "data-base"
+  | "jogos"
   | "http-client"
   | "docker"
   | "git"
@@ -55,6 +72,7 @@ export type TechnologyId =
   | "automation"
   | "scratch"
   | "python"
+  | "numba"
   | "pygame"
   | "tkinter"
   | "computer-graphics"
@@ -114,6 +132,15 @@ const technologyIcons: Record<TechnologyId, ReactNode> = {
   api: symbol(Webhook),
   firebase: logo(firebaseIcon),
   ai: symbol(BrainCircuit),
+  survey: symbol(ClipboardList),
+  "descriptive-statistics": symbol(ChartColumn),
+  "machine-learning": symbol(BrainCircuit),
+  person: symbol(UserRound),
+  vsbasic: logo(visualBasicIcon),
+  excel: logo(excelIcon),
+  slides: symbol(Presentation),
+  "data-base": symbol(Database),
+  jogos: symbol(Gamepad2),
   "http-client": symbol(Network),
   docker: logo(dockerIcon),
   git: logo(gitIcon),
@@ -123,6 +150,7 @@ const technologyIcons: Record<TechnologyId, ReactNode> = {
   automation: symbol(WandSparkles),
   scratch: logo(scratchIcon),
   python: logo(pythonIcon),
+  numba: logo(numbaIcon),
   pygame: logo(pygameIcon),
   tkinter: logo(tkinterIcon),
   "computer-graphics": symbol(Cuboid),
@@ -153,7 +181,7 @@ export default function TechnologyIconVisualizer({
     <div className="technology-icon-visualizer">
       <p className="technology-icon-visualizer__title">Tecnologias</p>
       <IconBar
-        aria-label="Tecnologias utilizadas neste projeto"
+        aria-label="Tecnologias utilizadas"
         className="technology-icon-visualizer__bar"
       >
         {technologies.map(({ id, label }) => {
