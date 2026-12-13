@@ -18,7 +18,8 @@
 	padding: calc(var(--rmc-cover, 1) * 6rem) calc(var(--rmc-cover, 1) * 1rem) calc(var(--rmc-cover, 1) * 5rem);
 }
 
-.rmc-card--project .rmc-slide {
+.rmc-card--project .rmc-slide,
+.rmc-card--publication .rmc-slide {
 	filter: grayscale(1);
 }
 

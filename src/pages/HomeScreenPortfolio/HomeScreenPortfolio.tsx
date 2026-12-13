@@ -11,6 +11,7 @@ import PortfolioAbout from '../../layouts/Components/About/PortfolioAbout'
 import PortfolioTimeline from '../../layouts/Components/Timeline/PortfolioTimeline'
 import PortfolioProjects from '../../layouts/Components/Projects/PortfolioProjects'
 import PortfolioPublications from '../../layouts/Components/Publications/PortfolioPublications'
+import PortfolioContact from '../../layouts/Components/Contact/PortfolioContact'
 
 // Importação do Background do React Bits
 import AeroShards from '../../layouts/Backgrounds/AeroShards'
@@ -168,6 +169,7 @@ function HomeScreenPortfolio() {
 				<PortfolioTimeline />
 				<PortfolioProjects />
 				<PortfolioPublications />
+				<PortfolioContact />
 			</main>
 		</>
 	)

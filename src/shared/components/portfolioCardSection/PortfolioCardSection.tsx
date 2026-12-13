@@ -17,7 +17,11 @@ interface PortfolioCardSectionProps {
 
 export default function PortfolioCardSection({ id, title, entries, variant }: PortfolioCardSectionProps) {
 	return (
-		<section id={id} className="portfolio-card-section" aria-labelledby={`${id}-titulo`}>
+		<section
+			id={id}
+			className={`portfolio-card-section portfolio-card-section--${variant}`}
+			aria-labelledby={`${id}-titulo`}
+		>
 			<div className="portfolio-card-section__layout">
 				<h2 id={`${id}-titulo`} className="sr-only">{title}</h2>
 				<div className="portfolio-card-section__title" aria-hidden="true">

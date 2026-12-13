@@ -1,0 +1,309 @@
+.portfolio-contact {
+	--contact-ink: #171715;
+	--contact-muted: #5d5c57;
+	--contact-rule: #b9b8b2;
+
+	display: grid;
+	align-items: center;
+	min-height: calc(100svh - var(--portfolio-header-height));
+	padding: clamp(3rem, 8vh, 6.5rem) clamp(18px, 3vw, 44px);
+	padding-block-start: clamp(4rem, 8vh, 7rem);
+	scroll-margin-block-start: var(--portfolio-header-height);
+	color: var(--contact-ink);
+}
+
+.portfolio-contact__layout {
+	display: grid;
+	grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+	width: min(100%, 1592px);
+	margin-inline: auto;
+	border: 1px solid var(--contact-rule);
+}
+
+.portfolio-contact__signature {
+	display: flex;
+	grid-column: 1 / -1;
+	align-items: center;
+	justify-content: center;
+	gap: clamp(1rem, 3vw, 2.5rem);
+	min-height: 108px;
+	padding: 1.5rem;
+	border-block-end: 1px solid var(--contact-rule);
+}
+
+.portfolio-contact__signature span {
+	width: min(18vw, 13rem);
+	height: 1px;
+	background: var(--contact-rule);
+}
+
+.portfolio-contact__signature img {
+	display: block;
+	width: 52px;
+	height: 44px;
+	object-fit: contain;
+}
+
+.portfolio-contact__intro,
+.portfolio-contact__form {
+	min-width: 0;
+	padding: clamp(1.5rem, 4vw, 4rem);
+}
+
+.portfolio-contact__intro {
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	border-inline-end: 1px solid var(--contact-rule);
+}
+
+.portfolio-contact__form-heading,
+.portfolio-contact__field > span:first-child {
+	margin: 0;
+	font-size: 0.6875rem;
+	font-weight: 700;
+	letter-spacing: 0.1em;
+	line-height: 1.4;
+	text-transform: uppercase;
+}
+
+.portfolio-contact__intro h2 {
+	width: 100%;
+	height: clamp(9rem, 18vw, 14rem);
+	margin: 0;
+}
+
+.portfolio-contact__title-visual {
+	--contact-title-line-shift: clamp(0.75rem, 1.4vw, 1.25rem);
+
+	display: grid;
+	grid-template-rows: repeat(2, minmax(0, 1fr));
+	width: 100%;
+	height: 100%;
+}
+
+.portfolio-contact__title-line {
+	min-width: 0;
+}
+
+.portfolio-contact__title-line:first-child {
+	transform: translateY(var(--contact-title-line-shift));
+}
+
+.portfolio-contact__title-line:last-child {
+	transform: translateY(calc(0px - var(--contact-title-line-shift)));
+}
+
+.portfolio-contact__description {
+	max-width: 42ch;
+	margin: 1.5rem 0 0;
+	color: #3f3e39;
+	font-size: clamp(1rem, 1.35vw, 1.125rem);
+	line-height: 1.65;
+}
+
+.portfolio-contact__availability {
+	display: flex;
+	align-items: center;
+	gap: 0.65rem;
+	margin: 2rem 0 0;
+	color: var(--contact-muted);
+	font-size: 0.8125rem;
+	line-height: 1.5;
+}
+
+.portfolio-contact__availability span {
+	width: 0.5rem;
+	height: 0.5rem;
+	flex: 0 0 auto;
+	background: #77705f;
+}
+
+.portfolio-contact__form {
+	display: flex;
+	flex-direction: column;
+	gap: 1.5rem;
+}
+
+.portfolio-contact__form-heading {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: space-between;
+	gap: 0.5rem 1rem;
+	padding-block-end: 1rem;
+	border-block-end: 1px solid var(--contact-rule);
+	color: var(--contact-muted);
+}
+
+.portfolio-contact__field-grid {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 1.5rem;
+}
+
+.portfolio-contact__field {
+	display: grid;
+	gap: 0.65rem;
+	min-width: 0;
+	padding-block-end: 0.75rem;
+	border-block-end: 1px solid var(--contact-rule);
+}
+
+.portfolio-contact__field > span:first-child {
+	color: var(--contact-muted);
+}
+
+.portfolio-contact__field-error {
+	margin: -0.25rem 0 0;
+	color: #7a3f35;
+	font-size: 0.75rem;
+	line-height: 1.4;
+}
+
+.portfolio-contact__field input,
+.portfolio-contact__field textarea {
+	width: 100%;
+	min-width: 0;
+	padding: 0;
+	border: 0;
+	border-radius: 0;
+	outline: 0;
+	background: transparent;
+	color: var(--contact-ink);
+	font: inherit;
+	font-size: 1rem;
+	line-height: 1.5;
+}
+
+.portfolio-contact__field textarea {
+	min-height: 8rem;
+	resize: vertical;
+}
+
+.portfolio-contact__field input::placeholder,
+.portfolio-contact__field textarea::placeholder {
+	color: #77756e;
+	opacity: 1;
+}
+
+.portfolio-contact__field input:focus-visible,
+.portfolio-contact__field textarea:focus-visible {
+	outline: 2px solid var(--contact-ink);
+	outline-offset: 4px;
+}
+
+.portfolio-contact__form-footer {
+	display: flex;
+	align-items: end;
+	justify-content: space-between;
+	gap: 1rem;
+}
+
+.portfolio-contact__feedback {
+	max-width: 34ch;
+	min-height: 1.4em;
+	margin: 0;
+	color: var(--contact-muted);
+	font-size: 0.8125rem;
+	line-height: 1.4;
+}
+
+.portfolio-contact__feedback--sent {
+	color: #3e5c47;
+}
+
+.portfolio-contact__feedback--error,
+.portfolio-contact__feedback--unconfigured {
+	color: #7a3f35;
+}
+
+.portfolio-contact__form-footer button {
+	display: inline-flex;
+	flex: 0 0 auto;
+	align-items: center;
+	justify-content: center;
+	gap: 0.875rem;
+	min-height: 3.25rem;
+	padding: 0.75rem 1rem;
+	border: 1px solid var(--contact-ink);
+	border-radius: 0;
+	background: var(--contact-ink);
+	color: #f8f7f3;
+	font: inherit;
+	font-size: 0.875rem;
+	font-weight: 600;
+	cursor: pointer;
+	transition: background-color 160ms ease, color 160ms ease, transform 100ms ease-out;
+}
+
+.portfolio-contact__form-footer button:hover:not(:disabled) {
+	background: transparent;
+	color: var(--contact-ink);
+}
+
+.portfolio-contact__form-footer button:active:not(:disabled) {
+	transform: scale(0.98);
+}
+
+.portfolio-contact__form-footer button:focus-visible {
+	outline: 2px solid var(--contact-ink);
+	outline-offset: 4px;
+}
+
+.portfolio-contact__form-footer button:disabled {
+	cursor: progress;
+	opacity: 0.7;
+}
+
+.portfolio-contact__form-footer button svg {
+	width: 1rem;
+	height: 1rem;
+}
+
+@media (max-width: 54rem) {
+	.portfolio-contact__layout {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.portfolio-contact__intro {
+		border-inline-end: 0;
+		border-block-end: 1px solid var(--contact-rule);
+	}
+
+}
+
+@media (max-width: 34rem) {
+	.portfolio-contact__signature {
+		min-height: 88px;
+	}
+
+	.portfolio-contact__signature img {
+		width: 44px;
+		height: 38px;
+	}
+
+	.portfolio-contact__intro,
+	.portfolio-contact__form {
+		padding: 1.5rem clamp(1rem, 6vw, 1.75rem);
+	}
+
+	.portfolio-contact__field-grid {
+		grid-template-columns: minmax(0, 1fr);
+		gap: 1.5rem;
+	}
+
+	.portfolio-contact__form-footer {
+		align-items: stretch;
+		flex-direction: column;
+	}
+
+	.portfolio-contact__form-footer button {
+		width: 100%;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.portfolio-contact__form-footer button {
+		transition: none;
+	}
+}
