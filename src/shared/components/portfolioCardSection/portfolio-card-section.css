@@ -7,6 +7,11 @@
 	color: #171715;
 }
 
+.portfolio-card-section--publication {
+	min-height: calc(100svh - var(--portfolio-header-height) + clamp(4rem, 8vh, 6rem));
+	padding-block-end: clamp(6rem, 10vh, 8rem);
+}
+
 .portfolio-card-section__layout {
 	width: min(100%, 1592px);
 	margin-inline: auto;
