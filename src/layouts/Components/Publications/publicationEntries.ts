@@ -1,4 +1,5 @@
 import tccCover from '../../../assets/publication/tcc.png'
+import { tccDocument } from './tccDocument'
 import type { PortfolioCardEntry } from '../../../shared/components/portfolioCardSection/PortfolioCardSection'
 
 export const publicationEntries: PortfolioCardEntry[] = [
@@ -34,5 +35,13 @@ export const publicationEntries: PortfolioCardEntry[] = [
 		],
 		href: tccCover,
 		resumeLabel: 'Ver capa',
+		documentAction: {
+			label: 'Ler publicação',
+			document: tccDocument,
+			highlight: {
+				page: 8,
+				quote: 'A indústria dos videogames é reconhecida como a maior no setor de entretenimento',
+			},
+		},
 	},
 ]

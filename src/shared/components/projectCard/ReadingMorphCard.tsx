@@ -3,10 +3,15 @@
 import * as React from "react"
 import { Combobox, useCombobox } from "@mantine/core"
 import { Check, ChevronDown, GitFork } from "lucide-react"
+import { Dialog } from "@base-ui/react/dialog"
 import "./ReadingMorphCard.css"
 import TechnologyIconVisualizer from "../iconVisualizer/TechnologyIconVisualizer"
 import type { ProjectTechnology } from "../iconVisualizer/TechnologyIconVisualizer"
 import SplitText from "../titles/SplitText/SplitText"
+import DocumentViewer from "../documentViewer/DocumentViewer"
+import type { DocumentHighlight, DocumentSource } from "../documentViewer/DocumentViewer"
+import "../documentViewer/document-viewer-portfolio.css"
+import "../warpModal/warp-dialog.css"
 
 /**
  * Reading Morph Card — one book card with two faces.
@@ -56,6 +61,12 @@ export interface ProjectVersion {
   link: { href: string; label: string }
 }
 
+export interface PortfolioDocumentAction {
+  label: string
+  document: DocumentSource
+  highlight?: DocumentHighlight
+}
+
 export interface ReadingMorphCardProps {
   title?: string
   shortTitle?: string
@@ -69,6 +80,8 @@ export interface ReadingMorphCardProps {
   resumeLabel?: string
   onResume?: () => void
   href?: string
+  /** Optional second action for opening an attached publication document. */
+  documentAction?: PortfolioDocumentAction
   variant?: "reading" | "project" | "publication"
   /** Force a face: true = light, false = dark. Leave undefined for hover/focus/tap. */
   open?: boolean
@@ -133,6 +146,7 @@ type Geo = {
   title: [Box, Box]
   author: [Box, Box]
   btn: [Box, Box]
+  documentBtn: [Box, Box] | null
   stats: [Box, Box][]
   dividers: Box[]
   synopsis: Box
@@ -217,7 +231,8 @@ const css =
   ".rmc-ghost-b .rmc-body{flex:none;padding:16px 12px 10px 12px}" +
   ".rmc-ghost-b .rmc-foot{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:16px}" +
   ".rmc-ghost-b .rmc-gstats{display:flex;gap:17px}" +
-  ".rmc-ghost-b .rmc-gbtn{margin-left:auto}" +
+  ".rmc-gactions{display:flex;align-items:center;gap:8px;flex:none;margin-left:auto}" +
+  ".rmc-ghost-b .rmc-gactions{margin-left:auto}" +
   ".rmc-title{display:block;width:100%;min-width:0;overflow:hidden;white-space:nowrap;line-height:1.18;letter-spacing:-.02em}" +
   ".rmc-title>.rmc-inkl,.rmc-title>.rmc-inkd{display:block;min-width:0;overflow:hidden}" +
   ".rmc-t{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:400;letter-spacing:-.02em;line-height:1.18}" +
@@ -259,7 +274,7 @@ const css =
   ".rmc-btnshadow{position:absolute;left:0;top:0;border-radius:999px;pointer-events:none;box-shadow:0 10px 22px -8px rgba(0,0,0,.35);z-index:2}" +
   // Narrow cards: stats size to their content, and the light face puts the button on its own row.
   "@container (max-width:340px){.rmc-ghost-a .rmc-gstats{grid-template-columns:repeat(4,auto);justify-content:space-between}.rmc-ghost-a .rmc-gstat{padding:0 0 0 10px}}" +
-  "@container (max-width:380px){.rmc-ghost-b .rmc-gbtn{flex:1 1 100%;margin-left:0}}"
+  "@container (max-width:380px){.rmc-ghost-b .rmc-gactions{flex:1 1 100%;justify-content:flex-end;margin-left:0}}"
 
 
 type Live = {
@@ -269,11 +284,16 @@ type Live = {
   title: HTMLDivElement | null
   author: HTMLDivElement | null
   btn: HTMLButtonElement | HTMLAnchorElement | null
+  documentBtn: HTMLButtonElement | null
   btnShadow: HTMLDivElement | null
   glass: HTMLSpanElement | null
   solid: HTMLSpanElement | null
   labelL: HTMLSpanElement | null
   labelD: HTMLSpanElement | null
+  documentGlass: HTMLSpanElement | null
+  documentSolid: HTMLSpanElement | null
+  documentLabelL: HTMLSpanElement | null
+  documentLabelD: HTMLSpanElement | null
   syn: HTMLParagraphElement | null
   technologies: HTMLDivElement | null
   slides: (HTMLImageElement | null)[]
@@ -293,6 +313,7 @@ export default function ReadingMorphCard({
   resumeLabel: defaultResumeLabel = "Resume Reading",
   onResume,
   href: defaultHref,
+  documentAction,
   variant = "reading",
   open,
   width = "460px",
@@ -304,8 +325,10 @@ export default function ReadingMorphCard({
   const ghostA = React.useRef<HTMLDivElement>(null)
   const ghostB = React.useRef<HTMLDivElement>(null)
   const live = React.useRef<Live>({
-    frame: null, scrim: null, ctl: null, title: null, author: null, btn: null, btnShadow: null,
-    glass: null, solid: null, labelL: null, labelD: null, syn: null, technologies: null, slides: [], stats: [], dividers: [],
+    frame: null, scrim: null, ctl: null, title: null, author: null, btn: null, documentBtn: null, btnShadow: null,
+    glass: null, solid: null, labelL: null, labelD: null,
+    documentGlass: null, documentSolid: null, documentLabelL: null, documentLabelD: null,
+    syn: null, technologies: null, slides: [], stats: [], dividers: [],
   })
   const geo = React.useRef<Geo | null>(null)
   const anim = React.useRef({ m: 0, mv: 0, s: 0, sv: 0, raf: 0, last: 0, reduced: false })
@@ -316,7 +339,10 @@ export default function ReadingMorphCard({
   const [tapped, setTapped] = React.useState(false)
   const [index, setIndex] = React.useState(0)
   const [selectedVersionId, setSelectedVersionId] = React.useState<string>()
-  const isOpen = open ?? (hovered || focusOpen || tapped)
+  const [documentOpen, setDocumentOpen] = React.useState(false)
+  const suppressHoverRef = React.useRef(false)
+  const openedWithMouseRef = React.useRef(false)
+  const isOpen = open ?? (!documentOpen && (hovered || focusOpen || tapped))
   const isPortfolioCard = variant !== "reading"
   const isPublication = variant === "publication"
   const selectedVersion = variant === "project" ? versions.find((version) => version.id === selectedVersionId) ?? versions[0] : undefined
@@ -331,6 +357,7 @@ export default function ReadingMorphCard({
   const showTechnologies = isPortfolioCard && technologies.length > 0
   const n = Math.max(scenes.length, 1)
   const hasAction = !isPortfolioCard || Boolean(href || onResume)
+  const hasAnyAction = hasAction || Boolean(documentAction)
   const shownStats = stats.filter((s) => !s.restOnly)
 
   // ---- draw one frame from the current spring values ----------------------
@@ -396,25 +423,39 @@ export default function ReadingMorphCard({
       L.author.style.width = a.w + 1 + "px"
       ink(L.author, a, fb)
     }
-    const b = at(g.btn, mb)
-    const cut = inkCut(b.y, b.h, fb)
-    if (L.btn) {
-      place(L.btn, b)
-      L.btn.style.width = b.w + "px"
-      L.btn.style.height = b.h + "px"
+    const updateAction = (
+      el: HTMLElement | null,
+      box: Box | null,
+      glass: HTMLSpanElement | null,
+      solid: HTMLSpanElement | null,
+      labelL: HTMLSpanElement | null,
+      labelD: HTMLSpanElement | null,
+    ) => {
+      if (!box) return undefined
+      const cut = inkCut(box.y, box.h, fb)
+      if (el) {
+        place(el, box)
+        el.style.width = box.w + "px"
+        el.style.height = box.h + "px"
+      }
+      const top = "inset(0 0 " + cut[0] + "px 0)"
+      const bottom = "inset(" + cut[1] + "px 0 0 0)"
+      if (glass) glass.style.clipPath = top
+      if (labelL) labelL.style.clipPath = top
+      if (solid) solid.style.clipPath = bottom
+      if (labelD) labelD.style.clipPath = bottom
+      return cut
     }
-    if (L.btnShadow) {
+    const b = at(g.btn, mb)
+    const cut = updateAction(L.btn, b, L.glass, L.solid, L.labelL, L.labelD)
+    if (L.btnShadow && cut) {
       place(L.btnShadow, b)
       L.btnShadow.style.width = b.w + "px"
       L.btnShadow.style.height = b.h + "px"
       L.btnShadow.style.opacity = String(cut[1] / Math.max(b.h, 1))
     }
-    const top = "inset(0 0 " + cut[0] + "px 0)"
-    const bottom = "inset(" + cut[1] + "px 0 0 0)"
-    if (L.glass) L.glass.style.clipPath = top
-    if (L.labelL) L.labelL.style.clipPath = top
-    if (L.solid) L.solid.style.clipPath = bottom
-    if (L.labelD) L.labelD.style.clipPath = bottom
+    const documentBox = g.documentBtn ? at(g.documentBtn, mb) : null
+    updateAction(L.documentBtn, documentBox, L.documentGlass, L.documentSolid, L.documentLabelL, L.documentLabelD)
 
     g.stats.forEach((p, i) => {
       const el = L.stats[i]
@@ -481,13 +522,16 @@ export default function ReadingMorphCard({
       title: [r(q(A, ".rmc-title")), r(q(B, ".rmc-title"))],
       author: [r(q(A, ".rmc-a")), r(q(B, ".rmc-a"))],
       btn: [r(q(A, ".rmc-gbtn")), r(q(B, ".rmc-gbtn"))],
+      documentBtn: documentAction
+        ? [r(q(A, ".rmc-gdocbtn")), r(q(B, ".rmc-gdocbtn"))]
+        : null,
       stats: pairs,
       dividers,
       synopsis: r(q(B, ".rmc-syn")),
       technologies: r(q(B, ".rmc-technologies")),
     }
     draw()
-  }, [draw, stats])
+  }, [draw, documentAction, stats])
 
   // ---- spring loop ------------------------------------------------------------
   const kick = React.useCallback(() => {
@@ -616,6 +660,15 @@ export default function ReadingMorphCard({
     </>
   )
 
+  const documentActionLayers = documentAction ? (
+    <>
+      <span className="rmc-glass" ref={(el) => { L.documentGlass = el }} />
+      <span className="rmc-solid" ref={(el) => { L.documentSolid = el }} />
+      <span className="rmc-bl rmc-bl-l" ref={(el) => { L.documentLabelL = el }}>{documentAction.label}</span>
+      <span className="rmc-bl rmc-bl-d" ref={(el) => { L.documentLabelD = el }} aria-hidden="true">{documentAction.label}</span>
+    </>
+  ) : null
+
   return (
     <div
       ref={cardRef}
@@ -634,8 +687,21 @@ export default function ReadingMorphCard({
       aria-roledescription={{ reading: "book card", project: "projeto", publication: "publicação" }[variant]}
       aria-label={title + ", " + author}
       data-open={isOpen ? "true" : "false"}
-      onPointerEnter={(e) => { if (e.pointerType === "mouse") setHovered(true) }}
-      onPointerLeave={(e) => { if (e.pointerType === "mouse") setHovered(false) }}
+      onPointerEnter={(e) => {
+        if (e.pointerType === "mouse" && !suppressHoverRef.current) setHovered(true)
+      }}
+      onPointerMove={(e) => {
+        if (e.pointerType === "mouse" && suppressHoverRef.current && !documentOpen) {
+          suppressHoverRef.current = false
+          setHovered(true)
+        }
+      }}
+      onPointerLeave={(e) => {
+        if (e.pointerType === "mouse") {
+          setHovered(false)
+          if (!documentOpen) suppressHoverRef.current = false
+        }
+      }}
       onPointerUp={(e) => {
         if (e.pointerType === "mouse") return
         if ((e.target as Element).closest("a, button")) return
@@ -643,7 +709,9 @@ export default function ReadingMorphCard({
         setTapped((v) => !v)
       }}
       onFocus={(e) => {
-        if ((e.target as Element).matches(":focus-visible")) setFocusOpen(true)
+        if (!suppressHoverRef.current && (e.target as Element).matches(":focus-visible")) {
+          setFocusOpen(true)
+        }
       }}
       onBlur={(e) => {
         if (!cardRef.current || !cardRef.current.contains(e.relatedTarget as Node)) setFocusOpen(false)
@@ -696,7 +764,10 @@ export default function ReadingMorphCard({
             </span>
             <span className="rmc-a">{author}</span>
           </div>
-          {hasAction && <span className="rmc-gbtn">{resumeLabel}</span>}
+          {hasAnyAction && <div className="rmc-gactions">
+            {hasAction && <span className="rmc-gbtn">{resumeLabel}</span>}
+            {documentAction && <span className="rmc-gbtn rmc-gdocbtn">{documentAction.label}</span>}
+          </div>}
         </div>
         <div className="rmc-gstats">
           {stats.map((s, i) => (
@@ -721,13 +792,16 @@ export default function ReadingMorphCard({
               <TechnologyIconVisualizer technologies={technologies} disabled />
             </div>
           )}
-          {(shownStats.length > 0 || hasAction) && <div className="rmc-foot">
+          {(shownStats.length > 0 || hasAnyAction) && <div className="rmc-foot">
             <div className="rmc-gstats">
               {shownStats.map((s, i) => (
                 <div key={i} className="rmc-gstat"><span className="rmc-gs">{statBlock(s)}</span></div>
               ))}
             </div>
-            {hasAction && <span className="rmc-gbtn">{resumeLabel}</span>}
+            {hasAnyAction && <div className="rmc-gactions">
+              {hasAction && <span className="rmc-gbtn">{resumeLabel}</span>}
+              {documentAction && <span className="rmc-gbtn rmc-gdocbtn">{documentAction.label}</span>}
+            </div>}
           </div>}
         </div>
       </div>
@@ -836,6 +910,50 @@ export default function ReadingMorphCard({
           </button>
         )}
       </>}
+      {documentAction && (
+        <Dialog.Root
+          open={documentOpen}
+          onOpenChange={(nextOpen) => {
+            setDocumentOpen(nextOpen)
+            if (nextOpen) {
+              suppressHoverRef.current = openedWithMouseRef.current
+              setHovered(false)
+              setFocusOpen(false)
+              setTapped(false)
+            }
+            openedWithMouseRef.current = false
+          }}
+        >
+          <Dialog.Trigger
+            type="button"
+            className="rmc-btn rmc-document-btn"
+            aria-label={`${documentAction.label} (${title})`}
+            ref={(el: HTMLElement | null) => { L.documentBtn = el as HTMLButtonElement | null }}
+            onPointerDown={(event) => {
+              openedWithMouseRef.current = event.pointerType === "mouse"
+            }}
+            onKeyDown={() => {
+              openedWithMouseRef.current = false
+            }}
+          >
+            {documentActionLayers}
+          </Dialog.Trigger>
+          <Dialog.Portal>
+            <Dialog.Backdrop className="warp-dialog__backdrop document-dialog__backdrop" />
+            <Dialog.Viewport className="warp-dialog__viewport document-dialog__viewport">
+              <Dialog.Popup className="warp-dialog__popup document-dialog__popup">
+                <Dialog.Title className="document-dialog__accessible-title">{documentAction.document.title}</Dialog.Title>
+                <DocumentViewer
+                  document={documentAction.document}
+                  highlight={documentAction.highlight}
+                  onClose={() => setDocumentOpen(false)}
+                  className="portfolio-document-viewer"
+                />
+              </Dialog.Popup>
+            </Dialog.Viewport>
+          </Dialog.Portal>
+        </Dialog.Root>
+      )}
     </div>
   )
 }

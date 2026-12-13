@@ -6,7 +6,7 @@ import './portfolio-card-section.css'
 
 export type PortfolioCardEntry = { id: string }
 	& Required<Pick<ReadingMorphCardProps, 'title' | 'author' | 'synopsis' | 'scenes'>>
-	& Pick<ReadingMorphCardProps, 'shortTitle' | 'stats' | 'technologies' | 'versions' | 'href' | 'resumeLabel'>
+	& Pick<ReadingMorphCardProps, 'shortTitle' | 'stats' | 'technologies' | 'versions' | 'href' | 'resumeLabel' | 'documentAction'>
 
 interface PortfolioCardSectionProps {
 	id: string

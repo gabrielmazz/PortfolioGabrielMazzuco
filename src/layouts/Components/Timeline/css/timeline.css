@@ -138,15 +138,22 @@
 	min-block-size: 2.75rem;
 	margin-block-start: auto;
 	padding-inline: 0.75rem;
+	border: 1px solid var(--timeline-ink);
 	background: var(--timeline-ink);
 	color: #fff;
 	font-size: 0.8125rem;
 	font-weight: 600;
 	cursor: pointer;
+	transition: background-color 160ms ease, color 160ms ease, transform 100ms ease-out;
 }
 
-.portfolio-timeline__details-button:is(:hover, :active) {
-	background: #3b3933;
+.portfolio-timeline__details-button:hover {
+	background: transparent;
+	color: var(--timeline-ink);
+}
+
+.portfolio-timeline__details-button:active {
+	transform: scale(0.98);
 }
 
 .portfolio-timeline__details-button:focus-visible {
