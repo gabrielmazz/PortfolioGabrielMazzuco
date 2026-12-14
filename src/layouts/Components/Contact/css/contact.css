@@ -295,6 +295,23 @@
 
 }
 
+@media (max-width: 64rem) {
+	.portfolio-contact__intro {
+		align-items: center;
+		text-align: center;
+	}
+
+	.portfolio-contact__description {
+		width: min(100%, 42ch);
+		text-align: center;
+	}
+
+	.portfolio-contact__availability {
+		justify-content: center;
+		text-align: center;
+	}
+}
+
 @media (max-width: 34rem) {
 	.portfolio-contact__description {
 		text-align: justify;

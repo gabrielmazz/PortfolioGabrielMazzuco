@@ -17,20 +17,20 @@ const facts = [
 	},
 ]
 
-const MOBILE_LAYOUT_QUERY = '(width < 46rem)'
+const CENTERED_CONTENT_QUERY = '(width <= 64rem)'
 
 function PortfolioAbout() {
 	const layoutRef = useRef<HTMLDivElement>(null)
-	const [isMobileLayout, setIsMobileLayout] = useState(() =>
-		typeof window !== 'undefined' && window.matchMedia(MOBILE_LAYOUT_QUERY).matches,
+	const [isCenteredContent, setIsCenteredContent] = useState(() =>
+		typeof window !== 'undefined' && window.matchMedia(CENTERED_CONTENT_QUERY).matches,
 	)
 
 	useEffect(() => {
-		const mobileLayout = window.matchMedia(MOBILE_LAYOUT_QUERY)
-		const updateMobileLayout = () => setIsMobileLayout(mobileLayout.matches)
+		const centeredContent = window.matchMedia(CENTERED_CONTENT_QUERY)
+		const updateCenteredContent = () => setIsCenteredContent(centeredContent.matches)
 
-		mobileLayout.addEventListener('change', updateMobileLayout)
-		return () => mobileLayout.removeEventListener('change', updateMobileLayout)
+		centeredContent.addEventListener('change', updateCenteredContent)
+		return () => centeredContent.removeEventListener('change', updateCenteredContent)
 	}, [])
 
 	useLayoutEffect(() => {
@@ -95,7 +95,7 @@ function PortfolioAbout() {
 					<TechText
 						text="Sobre mim"
 						className="portfolio-about__bio-title"
-						align={isMobileLayout ? 'center' : 'left'}
+						align={isCenteredContent ? 'center' : 'left'}
 						fontWeight={600}
 						fontSize={150}
 						intro="metrics"

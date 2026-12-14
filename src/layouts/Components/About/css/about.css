@@ -147,6 +147,16 @@
   }
 }
 
+@media (46rem <= width <= 64rem) {
+  .portfolio-about__portrait .profile-card {
+    width: min(300px, 90%);
+  }
+
+  .portfolio-about__bio p {
+    text-align: justify;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .portfolio-about__layout--reveal-ready > [data-about-reveal] {
     opacity: 1;

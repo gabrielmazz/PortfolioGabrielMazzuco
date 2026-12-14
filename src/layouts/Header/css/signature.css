@@ -35,7 +35,7 @@
 	background: var(--header-ink);
 }
 
-@media (max-width: 760px) {
+@media (max-width: 64rem) {
 	.portfolio-header__signature {
 		display: contents;
 	}
