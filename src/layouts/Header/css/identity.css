@@ -21,7 +21,7 @@
 	font-weight: 600;
 }
 
-@media (max-width: 760px) {
+@media (max-width: 64rem) {
 	.portfolio-header__identity {
 		display: none;
 	}

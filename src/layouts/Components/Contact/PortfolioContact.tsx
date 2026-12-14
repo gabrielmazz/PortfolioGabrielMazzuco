@@ -8,7 +8,7 @@ const emailJsServiceId = import.meta.env.VITE_EMAILJS_SERVICE_ID
 const emailJsTemplateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID
 const emailJsPublicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY
 const contactTitleLines = ['Uma boa ideia começa', 'com uma conversa.']
-const MOBILE_LAYOUT_QUERY = '(max-width: 34rem)'
+const CENTERED_CONTENT_QUERY = '(width <= 64rem)'
 
 type ContactStatus = 'idle' | 'sending' | 'sent' | 'error' | 'unconfigured'
 
@@ -22,17 +22,17 @@ const statusMessages: Record<ContactStatus, string> = {
 
 function PortfolioContact() {
 	const [status, setStatus] = useState<ContactStatus>('idle')
-	const [isMobileLayout, setIsMobileLayout] = useState(() =>
-		typeof window !== 'undefined' && window.matchMedia(MOBILE_LAYOUT_QUERY).matches,
+	const [isCenteredContent, setIsCenteredContent] = useState(() =>
+		typeof window !== 'undefined' && window.matchMedia(CENTERED_CONTENT_QUERY).matches,
 	)
-	const titleAlignment = isMobileLayout ? 'center' : 'left'
+	const titleAlignment = isCenteredContent ? 'center' : 'left'
 
 	useEffect(() => {
-		const mobileLayout = window.matchMedia(MOBILE_LAYOUT_QUERY)
-		const updateMobileLayout = () => setIsMobileLayout(mobileLayout.matches)
+		const centeredContent = window.matchMedia(CENTERED_CONTENT_QUERY)
+		const updateCenteredContent = () => setIsCenteredContent(centeredContent.matches)
 
-		mobileLayout.addEventListener('change', updateMobileLayout)
-		return () => mobileLayout.removeEventListener('change', updateMobileLayout)
+		centeredContent.addEventListener('change', updateCenteredContent)
+		return () => centeredContent.removeEventListener('change', updateCenteredContent)
 	}, [])
 
 	const form = useForm({

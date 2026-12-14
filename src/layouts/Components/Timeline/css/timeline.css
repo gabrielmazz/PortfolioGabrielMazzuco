@@ -272,7 +272,7 @@
 
 @media (min-width: 46rem) {
 	.portfolio-timeline--pinned .portfolio-timeline__track {
-		grid-auto-columns: clamp(15rem, 32%, 30rem);
+		grid-auto-columns: clamp(18rem, 32%, 30rem);
 	}
 
 	.portfolio-timeline__controls input {

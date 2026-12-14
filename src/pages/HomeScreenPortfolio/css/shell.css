@@ -19,7 +19,7 @@ html::-webkit-scrollbar {
   min-height: calc(100svh - var(--portfolio-header-height));
 }
 
-@media (max-width: 760px) {
+@media (max-width: 64rem) {
   .portfolio-app {
     --portfolio-header-height: 118px;
   }
