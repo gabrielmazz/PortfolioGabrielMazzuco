@@ -2,6 +2,8 @@
 	--contact-ink: #171715;
 	--contact-muted: #5d5c57;
 	--contact-rule: #b9b8b2;
+	--contact-accent: #5d5c57;
+	--contact-field-surface: rgba(185, 184, 178, 0.32);
 
 	display: grid;
 	align-items: center;
@@ -18,6 +20,8 @@
 	width: min(100%, 1592px);
 	margin-inline: auto;
 	border: 1px solid var(--contact-rule);
+	background: rgb(233 232 228 / 5%);
+	backdrop-filter: blur(12px);
 }
 
 .portfolio-contact__signature {
@@ -145,12 +149,31 @@
 	display: grid;
 	gap: 0.65rem;
 	min-width: 0;
-	padding-block-end: 0.75rem;
-	border-block-end: 1px solid var(--contact-rule);
+	padding: 0.875rem 1rem;
+	border: 1px solid var(--contact-rule);
+	background: var(--contact-field-surface);
+	transition:
+		transform 200ms cubic-bezier(0.2, 0.75, 0.3, 1),
+		background-color 200ms ease,
+		border-color 200ms ease,
+		box-shadow 200ms ease;
 }
 
 .portfolio-contact__field > span:first-child {
 	color: var(--contact-muted);
+	transition: color 180ms ease, transform 180ms ease;
+}
+
+.portfolio-contact__field:focus-within {
+	transform: translateY(-2px);
+	border-color: var(--contact-accent);
+	background: var(--contact-field-surface);
+	box-shadow: inset 3px 0 0 var(--contact-accent), 0 8px 20px rgba(23, 23, 21, 0.08);
+}
+
+.portfolio-contact__field:focus-within > span:first-child {
+	color: var(--contact-ink);
+	transform: translateX(2px);
 }
 
 .portfolio-contact__field-error {
@@ -188,8 +211,8 @@
 
 .portfolio-contact__field input:focus-visible,
 .portfolio-contact__field textarea:focus-visible {
-	outline: 2px solid var(--contact-ink);
-	outline-offset: 4px;
+	outline: 2px solid var(--contact-accent);
+	outline-offset: 3px;
 }
 
 .portfolio-contact__form-footer {
@@ -273,6 +296,15 @@
 }
 
 @media (max-width: 34rem) {
+	.portfolio-contact__description {
+		text-align: justify;
+	}
+
+	.portfolio-contact__availability {
+		justify-content: center;
+		text-align: center;
+	}
+
 	.portfolio-contact__signature {
 		min-height: 88px;
 	}
@@ -303,7 +335,23 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+	.portfolio-contact__field,
+	.portfolio-contact__field > span:first-child {
+		transition: none;
+	}
+
+	.portfolio-contact__field:focus-within {
+		transform: none;
+	}
+
 	.portfolio-contact__form-footer button {
 		transition: none;
+	}
+}
+
+@media (prefers-reduced-transparency: reduce) {
+	.portfolio-contact__layout {
+		background: #e9e8e4;
+		backdrop-filter: none;
 	}
 }

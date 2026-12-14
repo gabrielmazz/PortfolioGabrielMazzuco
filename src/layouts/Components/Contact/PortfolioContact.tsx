@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { isEmail, useForm } from '@mantine/form'
 import portfolioLogo from '../../../assets/logo/smallLogoBlack.png'
 import TechText from '../../../shared/components/titles/TechText/TechText'
@@ -8,6 +8,7 @@ const emailJsServiceId = import.meta.env.VITE_EMAILJS_SERVICE_ID
 const emailJsTemplateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID
 const emailJsPublicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY
 const contactTitleLines = ['Uma boa ideia começa', 'com uma conversa.']
+const MOBILE_LAYOUT_QUERY = '(max-width: 34rem)'
 
 type ContactStatus = 'idle' | 'sending' | 'sent' | 'error' | 'unconfigured'
 
@@ -21,6 +22,19 @@ const statusMessages: Record<ContactStatus, string> = {
 
 function PortfolioContact() {
 	const [status, setStatus] = useState<ContactStatus>('idle')
+	const [isMobileLayout, setIsMobileLayout] = useState(() =>
+		typeof window !== 'undefined' && window.matchMedia(MOBILE_LAYOUT_QUERY).matches,
+	)
+	const titleAlignment = isMobileLayout ? 'center' : 'left'
+
+	useEffect(() => {
+		const mobileLayout = window.matchMedia(MOBILE_LAYOUT_QUERY)
+		const updateMobileLayout = () => setIsMobileLayout(mobileLayout.matches)
+
+		mobileLayout.addEventListener('change', updateMobileLayout)
+		return () => mobileLayout.removeEventListener('change', updateMobileLayout)
+	}, [])
+
 	const form = useForm({
 		mode: 'controlled',
 		initialValues: {
@@ -93,7 +107,7 @@ function PortfolioContact() {
 									key={line}
 									text={line}
 									className="portfolio-contact__title-line"
-									align="left"
+									align={titleAlignment}
 									fontWeight={600}
 									fontSize={150}
 									intro="metrics"

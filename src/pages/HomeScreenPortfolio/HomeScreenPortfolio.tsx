@@ -49,7 +49,10 @@ function HomeScreenPortfolio() {
 	useEffect(() => {
 		const query = window.matchMedia(MOBILE_TITLE_QUERY)
 		const showMobileName = () => {
-			if (query.matches) setShowName(true)
+			if (query.matches) {
+				setShowName(true)
+				setShowDescription(true)
+			}
 		}
 
 		showMobileName()
@@ -108,7 +111,6 @@ function HomeScreenPortfolio() {
 										threshold={0.1}
 										rootMargin="-100px"
 										textAlign="center"
-										onLetterAnimationComplete={() => setShowDescription(true)}
 									/>
 								</h2>
 							)}
@@ -130,7 +132,10 @@ function HomeScreenPortfolio() {
 									clickKick={false}
 									sweep={false}
 									guides={false}
-									onIntroComplete={() => setShowName(true)}
+									onIntroComplete={() => {
+										setShowName(true)
+										setShowDescription(true)
+									}}
 								/>
 							</div>
 							<div className="portfolio-hero__title-mobile" aria-hidden="true">

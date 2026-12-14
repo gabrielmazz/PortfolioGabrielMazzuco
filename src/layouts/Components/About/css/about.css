@@ -14,7 +14,9 @@
   grid-template-columns: repeat(3, minmax(0, 1fr));
   width: min(100%, 1592px);
   margin-inline: auto;
-  border-block: 1px solid var(--about-rule);
+  border: 1px solid var(--about-rule);
+  background: rgb(233 232 228 / 5%);
+  backdrop-filter: blur(12px);
 }
 
 .portfolio-about__layout--reveal-ready > [data-about-reveal] {
@@ -110,6 +112,13 @@
   line-height: 1.35;
 }
 
+@media (width < 46rem) {
+  .portfolio-about__bio p {
+    padding-inline: clamp(1rem, 5vw, 1.5rem);
+    text-align: justify;
+  }
+}
+
 @media (min-width: 46rem) {
   .portfolio-about__layout {
     grid-template-columns: minmax(0, 38%) repeat(2, minmax(0, 1fr)) minmax(0, 1.25fr);
@@ -143,5 +152,12 @@
     opacity: 1;
     transform: none;
     transition: none;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .portfolio-about__layout {
+    background: #e9e8e4;
+    backdrop-filter: none;
   }
 }

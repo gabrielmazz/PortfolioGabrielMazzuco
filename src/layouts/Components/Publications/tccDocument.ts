@@ -1,0 +1,75 @@
+import tccPdf from '../../../assets/tcc/GabrielAlvesMazzuco.pdf'
+import type { DocumentSource, DocumentSourcePage } from '../../../shared/components/documentViewer/DocumentViewer'
+
+const sectionPage = (number: number, title: string, level = 0, text = '', destinationTop?: number): DocumentSourcePage => ({
+	number,
+	section: title,
+	level,
+	text,
+	destinationTop,
+})
+
+export const tccDocument: DocumentSource = {
+	id: 'dinamicas-digitais-tcc',
+	title: 'TCC - Dinâmicas Digitais',
+	filename: 'GabrielAlvesMazzuco.pdf',
+	mediaType: 'application/pdf',
+	pageCount: 120,
+	pages: [
+		sectionPage(1, 'Capa', 0, 'Dinâmicas Digitais: uma análise descritiva dos impactos sociais dos jogos eletrônicos na sociedade contemporânea.'),
+		sectionPage(5, 'Agradecimentos', 0, '“Os agradecimentos são uma parte especial e a final deste trabalho de conclusão de curso, e sinceramente, há algumas palavras que quero deixar registradas aqui.”', 756.85),
+		{
+			number: 8,
+			section: "Resumo",
+			destinationTop: 756.85,
+			text: "A indústria dos videogames é reconhecida como a maior no setor de entretenimento, devido ao\ngrande número de adeptos e ao significativo montante financeiro envolvido. Esse fato não apenas\ndemonstra a viabilidade do mercado de jogos eletrônicos, mas também ressalta a necessidade de\ncompreender adequadamente o meio para contribuir com a formação profissional. Neste trabalhou\nbuscou-se entender os motivos pelos quais as pessoas apreciam jogar videogames, explorando\ndesde a busca por escapismo até a diversão, a competitividade e outros possíveis fatores. O\nobjetivo principal foi analisar esse fenômeno por meio da aplicação de um questionário, que\npermitiu a mensuração e inferência de informações relevantes. Além disso, foram empregados\nmétodos de análise que incluem estatísticas descritivas e técnicas de Aprendizado de Máquina,\npara obter uma compreensão mais aprofundada dos dados coletados. Foram coletadas 183\nrespostas ao questionário, quantidade considerada satisfatório.\n\nPalavras-chave: Entretenimento Digital, Comportamento do jogador, Análise Descritiva de\nDados, Aprendizado de Máquina, Tendências de Jogos, Preferências do Jogador.",
+		},
+		{
+			number: 16,
+			section: "1 Introdução",
+			destinationTop: 756.85,
+			text: "Nos últimos anos, temos observados um crescimento vertiginoso dos jogos eletrônicos\ndentro da nossa sociedade, esta forma de entretenimento tem ganhado cada vez mais espaço\nna vida das pessoas, conquistando cada vez mais aspectos como diversão e entretenimento,\ndesenvolvimento pessoal, aprendizado e educação, moldando nosso caráter e tendo uma grande\ninfluência nas nossas vidas.\n O avanço e o acesso a tecnologia junto com a crescente de diversas mídias nestas\nduas últimas décadas, disseminaram-se por uma variedade de instrumentos como celulares,\ncomputadores, videogames. Este fenômeno tem desempenhado um papel significativo moldando\ne caracterizando as relações sociais e culturais da nossa sociedade (SANTOS, 2010).\n Torna-se muito difícil mensurar o quanto estas mudanças impactarão nas próximas\ndécadas. No entanto, podemos verificar como temos usado e nos apropriando destes recursos\ntecnológicos e quais finalidades damos a eles. É relevante destacar que crianças, jovens e adultos\ndos anos 2000, estão entrelaçados nessa esfera social, desde TV, celulares e os nossos videogames,\nbrinquedos que usamos um controle remoto (SANTOS, 2010).\n Abordando especificamente o universo dos jogos e dos videogames, é notável que as\nempresas que lideram esse setor, são verdadeiros gigantes financeiros, sendo maiores que a\nindústria do cinema e da música . Os valores gerados superam a marca de 187 bilhões de dólares,\nrepresentando um crescimento anual de quase 3%. Isso pode ser melhor visto na Figura 1 onde\né mostrado por região, o montante gerado no mundo para o ano de 2023 (NEWZOO, 2023;\nSCHULZE, 2023).\n Certamente, dentre estes lucro substanciais gerados, destacam-se inúmeras empresas\ncomo a Eletronic Arts, Activision Blizzard, Naught Dog, Take-Two e outras. Tais companhias\nmobilizam centenas de profissionais com investimentos de milhões de dólares para a produção de\num jogo individual, sendo comparada às grandes produções de um filme e, como já indicado, seu\no faturamento nos últimos anos superou os retornos financeiros da sétima arte (SANTOS, 2010).",
+		},
+		sectionPage(20, '2 Fundamentação', 0, '“No Capítulo 2, apresenta-se uma visão abrangente sobre a história dos videogames durante os anos até os dias atuais”, incluindo gêneros, mercado e trabalhos correlatos.', 756.85),
+		{
+			number: 57,
+			section: "3 Metodologia",
+			destinationTop: 756.85,
+			text: "3.1 Elaboração de um questionário sobre o assunto\n O primeiro passo consistiu na elaboração de um questionário para coletar informações\nrelevantes sobre as opiniões e experiências das pessoas em relação aos jogos eletrônicos. As\nperguntas foram formuladas sem a necessidade de critérios de identificação pessoal, permitindo\nque o entrevistado fosse o mais sincero possível sem o risco de exposição. Para realizar essa\netapa, foram utilizadas ferramentas online, como o Google Forms.\n A pesquisa foi divulgada amplamente, visando alcançar o maior público possível. Para\ntanto, a distribuição do questionário foi realizada em grupos de WhatsApp, através de e-mails\ninstitucionais, e em grupos de estudantes e pesquisadores relacionados a jogos eletrônicos. Além\ndisso, buscou-se envolver não só estudantes de Computação mas também pessoas que não\nnecessariamente tivessem afinidade com a área. Esperava-se também poder alcançar público\nexterno ao ambiente universitário.\n\n3.1.1 Estrutura do formulário\n O questionário foi estruturado em diferentes seções, abordando diversos aspectos relacionados ao interesse das pessoas em jogos. Foram formuladas questões específicas, oferecendo aos\nparticipantes a opção de escolher entre respostas pré-determinadas ou fornecer suas próprias\nrespostas. Entre as informações buscadas, pretendia-se avaliar o grau de interesse dos participantes\nno assunto, identificar as principais influências que os levaram a jogar e compreender a opinião\ngeral em relação ao valor dessa atividade em suas vidas.\n O questionário indagou sobre as preferências dos participantes em relação a diferentes\ngêneros e plataformas de jogo, assim como tentou identificar o impacto emocional e social que\nessas atividades lhes proporcionaram. Dessa forma, a pesquisa buscou obter uma visão abrangente\ndas experiências e opiniões das pessoas em relação aos jogos eletrônicos. O formulário construído",
+		},
+		sectionPage(57, '3.1 Elaboração de um questionário sobre o assunto', 1, '“O primeiro passo consistiu na elaboração de um questionário para coletar informações relevantes sobre as opiniões e experiências das pessoas em relação aos jogos eletrônicos.”', 529.69),
+		sectionPage(57, '3.1.1 Estrutura do formulário', 2, '“O questionário foi estruturado em diferentes seções, abordando diversos aspectos relacionados ao interesse das pessoas em jogos.”', 271.932),
+		sectionPage(58, '3.1.3 Análise dos resultados', 2, '“Após a coleta dos dados por meio do questionário, a próxima etapa consistiu na compilação e análise dos resultados.”', 493.932),
+		sectionPage(60, '3.1.3.1 Usando o PCA (Análise de Componentes Principais)', 3, '“Para obter uma visualização gráfica eficaz dos dados, empregamos uma técnica conhecida como Análise de Componentes Principais (PCA).”', 659.987),
+		sectionPage(60, '3.1.3.2 Transformando o conjunto de dados', 3, '“O primeiro passo foi a extração das respostas dos questionários, transformando-as em um conjunto de dados estruturado.”', 455.816),
+		sectionPage(62, '3.1.4 Avaliação dos parâmetros para os métodos de agrupamento', 2, '“Os métodos de agrupamento requereram parâmetros específicos para operar de maneira eficaz”; os valores foram avaliados por algoritmos de otimização.', 756.85),
+		{
+			number: 63,
+			section: "4 Resultados",
+			destinationTop: 756.85,
+			text: "Neste capítulo apresentaremos os resultados obtidos, analisando as respostas às perguntas\npropostas aos participantes. O questionário apresentado no Apêndice B foi disponibilizado\natravés do Google Forms e enviado a várias entidades estudantis, como o curso de Ciência da\nComputação a que este trabalho está vinculado, aos alunos da Unioeste de forma geral (através\ndo serviço de postmaster da instituição). Além disso, fez-se a divulgação à turmas de alunos\ndos Institutos Federais do Paraná das cidades de Cascavel, Curitiba e Pinhais e da Universidade\nTecnológica do Paraná nos campi de Francisco Beltrão e Dois Vizinhos. Ademais, fez-se a\ndivulgação física da pesquisa através de cartazes posicionados em murais do campus de Cascavel.\n O levantamento dos dados teve início em 16 de abril de 2024, com a coleta estendendo-se\naté 26 de abril de 2024. O engajamento dos participantes foi notável, refletido no número\nexpressivo de 183 respostas, cada uma delas contribuíram significativamente com a pesquisa\ndados obtidos.\n A descrição e análise dos resultados alcançados são apresentados a seguir. Em seguida buscou-se identificar padrões entre os respondentes através de medidas de correlação e,\nposteriormente, de métodos de análise de agrupamentos.\n\n4.1 Análises gerais sobre o questionário\n4.1.1 Definindo os respondentes\n A primeira questão do nosso questionário visava identificar o gênero com o qual cada\nparticipante se identifica, sendo esta uma das perguntas mais pessoais. O propósito foi analisar o\nnível de incidência de gêneros no universo dos jogos. A partir da Figura 30 (esquerda) podemos\nver os resultados. Conforme esperado, a maioria dos respondentes se identificou como Masculino,\ncom 107 respostas, representando 58,5% do total. Notavelmente, 41 participantes se identificaram",
+		},
+		sectionPage(63, '4.1 Análises gerais sobre o questionário', 1, '“A descrição e análise dos resultados alcançados são apresentados a seguir. Em seguida buscou-se identificar padrões entre os respondentes.”', 228.839),
+		sectionPage(63, '4.1.1 Definindo os respondentes', 2, '“A primeira questão do nosso questionário visava identificar o gênero com o qual cada participante se identifica.”', 188.868),
+		sectionPage(69, '4.1.2 Com quem as pessoas jogam videogames?', 2, '“A Figura 36 revela que há uma tendência entre os respondentes de se engajarem em jogos eletrônicos com outras pessoas.”', 378.514),
+		sectionPage(73, '4.1.3 Algumas formas de como os respondentes interagem com os jogos', 2, '“Jogos não se baseiam apenas em diversão, interação com pessoas, experiências diversas”; o texto também analisa gastos dentro dos jogos.', 756.85),
+		sectionPage(74, '4.1.4 Interesses e atributos que os respondentes tendem a observar nos jogos e nos videogames', 2, '“Calculamos quantos deles assinalaram cada opção frente o total de respondentes”, para identificar os atributos considerados importantes.', 194.166),
+		sectionPage(79, '4.1.5 Como os jogos influenciam os respondentes, seus sentimentos, suas relações e também sua saúde', 2, '“Foi pedido aos entrevistados como eles se sentem depois de jogar videogame”, incluindo respostas de “muito bem” a “muito mal”.', 433.073),
+		sectionPage(85, '4.1.6 As observações que os respondentes já presenciaram nos videogames e como eles os enxergam', 2, 'A seção investiga se os videogames são vistos como expressão cultural, fonte de aprendizado e parte de experiências marcantes.', 623.684),
+		sectionPage(88, '4.2 Utilizando os métodos de agrupamentos', 1, '“Detalhamos o uso dos algoritmos de agrupamento K-Means, DBSCAN e AGNES para a formação de clusters.”', 545.019),
+		sectionPage(89, '4.2.1 K-Means', 2, '“O primeiro modelo implementado foi o K-Means”, com cinco grupos e alguns pontos de sobreposição entre clusters.', 448.561),
+		sectionPage(91, '4.2.2 DBSCAN', 2, '“O segundo modelo implementado foi o DBSCAN”; a configuração analisada dividiu a base em três clusters.', 756.85),
+		sectionPage(92, '4.2.3 AGNES', 2, '“O terceiro modelo implementado foi o AGNES”, com cinco grupos e mais sobreposição do que no K-Means.', 618.015),
+		sectionPage(94, '4.3 Correlações obtidas com a base de dados', 1, 'A pesquisa usa a função de correlação do pandas para examinar relações entre variáveis e identificar tendências nos dados.', 756.85),
+		sectionPage(94, '4.3.1 Uma análise empírica dos dados correlacionados', 2, 'Entre as tendências: jogadores regulares também tendem a jogar acompanhados (R = 0,36); ação e aventura aparecem associadas (R = 0,41).', 178.982),
+		sectionPage(96, '4.4 As percepções que os usuários possuem em relação aos videogames', 1, 'Os participantes podem comentar livremente como percebem os videogames a partir de suas experiências.', 358.857),
+		sectionPage(100, '4.5 Experiências que os usuários já tiveram com os videogames', 1, 'Os relatos selecionados compartilham experiências pessoais marcantes relacionadas aos jogos.', 299.182),
+		{
+			number: 106,
+			section: "5 Conclusões",
+			destinationTop: 756.85,
+			text: "Ao finalizar esta pesquisa e todas as análises realizadas, fica evidente a presença marcante\ndos jogos na vida das pessoas. Este trabalho buscou entender como os jogos influenciam as\nrotinas das pessoas em um contexto geral, e os resultados confirmam a diversidade e as múltiplas\nmaneiras que as pessoas podem se envolver com videogames, dentro de um universo repleto\nde nichos e possibilidades. Cada indivíduo, com suas particularidades, tem a capacidade de\nclassificar seus gêneros de jogos preferidos, escolher plataformas, interagir com outras pessoas e\ndefinir suas próprias motivações. As experiências únicas que os jogos podem proporcionar são\nnotáveis, especialmente quando consideramos os testemunhos diretos dos jogadores, seja nesta\npesquisa ou em outros contextos.\n Algumas seções da análise foram conduzidas de maneira empírica, com foco principal na\ninterpretação dos dados apresentados. O objetivo era compreender e inferir as razões subjacentes\nàs respostas dadas pelas pessoas, mantendo uma postura imparcial e evitando afirmações absolutas.\nIsso se deve ao fato de que, em muitos casos, as respostas são pessoais e cada indivíduo tem suas\npróprias razões para suas respostas. Portanto, a análise procurou respeitar essa individualidade e\nsubjetividade.\n Este trabalho, em sua essência, tinha como objetivo destacar a presença marcante dos\njogos em nossa sociedade. Esta pesquisa poderá ser útil para desenvolvedores que buscam\ncompreender mais profundamente este universo, visando o desenvolvimento de futuros jogos.\nPode ser de interesse tanto para indivíduos quanto para empresas, bem como para pessoas\ncuriosas que desejam entender melhor o contexto em que estão inseridas. Além disso, pode\nservir como base para futuros trabalhos de pesquisa nesta área, que é ampla e interpretativa.\nIndependentemente do motivo, este trabalho oferece uma visão abrangente dos vários aspectos\ndos jogadores e dos jogos em geral.",
+		},
+	],
+	url: tccPdf,
+}

@@ -6,7 +6,7 @@ import './portfolio-card-section.css'
 
 export type PortfolioCardEntry = { id: string }
 	& Required<Pick<ReadingMorphCardProps, 'title' | 'author' | 'synopsis' | 'scenes'>>
-	& Pick<ReadingMorphCardProps, 'shortTitle' | 'stats' | 'technologies' | 'versions' | 'href' | 'resumeLabel'>
+	& Pick<ReadingMorphCardProps, 'shortTitle' | 'stats' | 'technologies' | 'versions' | 'href' | 'resumeLabel' | 'documentAction'>
 
 interface PortfolioCardSectionProps {
 	id: string
@@ -27,7 +27,7 @@ export default function PortfolioCardSection({ id, title, entries, variant }: Po
 				<div className="portfolio-card-section__title" aria-hidden="true">
 					<TechText
 						text={title}
-						align="left"
+						align="center"
 						fontWeight={600}
 						fontSize={150}
 						intro="metrics"

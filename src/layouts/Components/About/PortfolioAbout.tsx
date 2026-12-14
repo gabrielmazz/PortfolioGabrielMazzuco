@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import perfilImage from '../../../assets/perfil/perfilImage.jpeg'
 
 // Importação do React Bits
@@ -17,8 +17,21 @@ const facts = [
 	},
 ]
 
+const MOBILE_LAYOUT_QUERY = '(width < 46rem)'
+
 function PortfolioAbout() {
 	const layoutRef = useRef<HTMLDivElement>(null)
+	const [isMobileLayout, setIsMobileLayout] = useState(() =>
+		typeof window !== 'undefined' && window.matchMedia(MOBILE_LAYOUT_QUERY).matches,
+	)
+
+	useEffect(() => {
+		const mobileLayout = window.matchMedia(MOBILE_LAYOUT_QUERY)
+		const updateMobileLayout = () => setIsMobileLayout(mobileLayout.matches)
+
+		mobileLayout.addEventListener('change', updateMobileLayout)
+		return () => mobileLayout.removeEventListener('change', updateMobileLayout)
+	}, [])
 
 	useLayoutEffect(() => {
 		const layout = layoutRef.current
@@ -82,7 +95,7 @@ function PortfolioAbout() {
 					<TechText
 						text="Sobre mim"
 						className="portfolio-about__bio-title"
-						align="left"
+						align={isMobileLayout ? 'center' : 'left'}
 						fontWeight={600}
 						fontSize={150}
 						intro="metrics"

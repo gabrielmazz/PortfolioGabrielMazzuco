@@ -294,7 +294,7 @@ function PortfolioTimeline() {
 					<TechText
 						text="Minha trajetória"
 						className="portfolio-timeline__title-text"
-						align="left"
+						align="center"
 						fontWeight={600}
 						fontSize={150}
 						intro="metrics"
