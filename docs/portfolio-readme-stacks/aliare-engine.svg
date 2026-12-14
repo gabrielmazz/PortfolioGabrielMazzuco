@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="138" viewBox="0 0 1000 138">
+  <text x="500" y="19" text-anchor="middle" fill="#908572" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" letter-spacing="3">STACK</text>
+  <path d="m500 26 4 4-4 4-4-4z" fill="#908572" fill-opacity=".8"/>
+  <rect x="161" y="42" width="100" height="40" rx="14" fill="#171715" stroke="#908572" stroke-opacity=".8" stroke-width="1.5"/>
+  <text x="211" y="69" text-anchor="middle" fill="#e9e8e4" font-family="Arial, Helvetica, sans-serif" font-size="30">Java</text>
+  <rect x="273" y="42" width="212" height="40" rx="14" fill="#171715" stroke="#908572" stroke-opacity=".8" stroke-width="1.5"/>
+  <text x="379" y="69" text-anchor="middle" fill="#e9e8e4" font-family="Arial, Helvetica, sans-serif" font-size="30">Spring Boot</text>
+  <rect x="497" y="42" width="188" height="40" rx="14" fill="#171715" stroke="#908572" stroke-opacity=".8" stroke-width="1.5"/>
+  <text x="591" y="69" text-anchor="middle" fill="#e9e8e4" font-family="Arial, Helvetica, sans-serif" font-size="30">HttpClient</text>
+  <rect x="697" y="42" width="142" height="40" rx="14" fill="#171715" stroke="#908572" stroke-opacity=".8" stroke-width="1.5"/>
+  <text x="768" y="69" text-anchor="middle" fill="#e9e8e4" font-family="Arial, Helvetica, sans-serif" font-size="30">Docker</text>
+  <rect x="144.5" y="90" width="80" height="40" rx="14" fill="#171715" stroke="#908572" stroke-opacity=".8" stroke-width="1.5"/>
+  <text x="184.5" y="117" text-anchor="middle" fill="#e9e8e4" font-family="Arial, Helvetica, sans-serif" font-size="30">Git</text>
+  <rect x="236.5" y="90" width="96" height="40" rx="14" fill="#171715" stroke="#908572" stroke-opacity=".8" stroke-width="1.5"/>
+  <text x="284.5" y="117" text-anchor="middle" fill="#e9e8e4" font-family="Arial, Helvetica, sans-serif" font-size="30">SQL</text>
+  <rect x="344.5" y="90" width="123" height="40" rx="14" fill="#171715" stroke="#908572" stroke-opacity=".8" stroke-width="1.5"/>
+  <text x="406" y="117" text-anchor="middle" fill="#e9e8e4" font-family="Arial, Helvetica, sans-serif" font-size="30">BPMN</text>
+  <rect x="479.5" y="90" width="81" height="40" rx="14" fill="#171715" stroke="#908572" stroke-opacity=".8" stroke-width="1.5"/>
+  <text x="520" y="117" text-anchor="middle" fill="#e9e8e4" font-family="Arial, Helvetica, sans-serif" font-size="30">QA</text>
+  <rect x="572.5" y="90" width="205" height="40" rx="14" fill="#171715" stroke="#908572" stroke-opacity=".8" stroke-width="1.5"/>
+  <text x="675" y="117" text-anchor="middle" fill="#e9e8e4" font-family="Arial, Helvetica, sans-serif" font-size="30">automação</text>
+  <rect x="789.5" y="90" width="66" height="40" rx="14" fill="#171715" stroke="#908572" stroke-opacity=".8" stroke-width="1.5"/>
+  <text x="822.5" y="117" text-anchor="middle" fill="#e9e8e4" font-family="Arial, Helvetica, sans-serif" font-size="30">IA</text>
+</svg>

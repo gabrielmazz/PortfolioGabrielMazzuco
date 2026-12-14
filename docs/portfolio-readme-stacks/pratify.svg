@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="138" viewBox="0 0 1000 138">
+  <text x="500" y="19" text-anchor="middle" fill="#908572" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" letter-spacing="3">STACK</text>
+  <path d="m500 26 4 4-4 4-4-4z" fill="#908572" fill-opacity=".8"/>
+  <rect x="131" y="42" width="228" height="40" rx="14" fill="#171715" stroke="#908572" stroke-opacity=".8" stroke-width="1.5"/>
+  <text x="245" y="69" text-anchor="middle" fill="#e9e8e4" font-family="Arial, Helvetica, sans-serif" font-size="30">React Native</text>
+  <rect x="371" y="42" width="95" height="40" rx="14" fill="#171715" stroke="#908572" stroke-opacity=".8" stroke-width="1.5"/>
+  <text x="418.5" y="69" text-anchor="middle" fill="#e9e8e4" font-family="Arial, Helvetica, sans-serif" font-size="30">Vite</text>
+  <rect x="478" y="42" width="192" height="40" rx="14" fill="#171715" stroke="#908572" stroke-opacity=".8" stroke-width="1.5"/>
+  <text x="574" y="69" text-anchor="middle" fill="#e9e8e4" font-family="Arial, Helvetica, sans-serif" font-size="30">TypeScript</text>
+  <rect x="682" y="42" width="187" height="40" rx="14" fill="#171715" stroke="#908572" stroke-opacity=".8" stroke-width="1.5"/>
+  <text x="775.5" y="69" text-anchor="middle" fill="#e9e8e4" font-family="Arial, Helvetica, sans-serif" font-size="30">JavaScript</text>
+  <rect x="149.5" y="90" width="156" height="40" rx="14" fill="#171715" stroke="#908572" stroke-opacity=".8" stroke-width="1.5"/>
+  <text x="227.5" y="117" text-anchor="middle" fill="#e9e8e4" font-family="Arial, Helvetica, sans-serif" font-size="30">Tailwind</text>
+  <rect x="317.5" y="90" width="83" height="40" rx="14" fill="#171715" stroke="#908572" stroke-opacity=".8" stroke-width="1.5"/>
+  <text x="359" y="117" text-anchor="middle" fill="#e9e8e4" font-family="Arial, Helvetica, sans-serif" font-size="30">C#</text>
+  <rect x="412.5" y="90" width="142" height="40" rx="14" fill="#171715" stroke="#908572" stroke-opacity=".8" stroke-width="1.5"/>
+  <text x="483.5" y="117" text-anchor="middle" fill="#e9e8e4" font-family="Arial, Helvetica, sans-serif" font-size="30">Docker</text>
+  <rect x="566.5" y="90" width="206" height="40" rx="14" fill="#171715" stroke="#908572" stroke-opacity=".8" stroke-width="1.5"/>
+  <text x="669.5" y="117" text-anchor="middle" fill="#e9e8e4" font-family="Arial, Helvetica, sans-serif" font-size="30">Shell Script</text>
+  <rect x="784.5" y="90" width="66" height="40" rx="14" fill="#171715" stroke="#908572" stroke-opacity=".8" stroke-width="1.5"/>
+  <text x="817.5" y="117" text-anchor="middle" fill="#e9e8e4" font-family="Arial, Helvetica, sans-serif" font-size="30">IA</text>
+</svg>
