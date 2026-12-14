@@ -15,12 +15,15 @@
 .portfolio-card-section__layout {
 	width: min(100%, 1592px);
 	margin-inline: auto;
-	border-block-start: 1px solid #b9b8b2;
+	padding-block-end: clamp(0.875rem, 2vw, 1.5rem);
+	border: 1px solid #b9b8b2;
+	background: rgb(233 232 228 / 5%);
+	backdrop-filter: blur(12px);
 }
 
 .portfolio-card-section__title {
 	height: clamp(3.25rem, 7.5vw, 6.75rem);
-	margin-block-end: 1rem;
+	margin-block: 1rem;
 }
 
 .portfolio-card-section__grid {
@@ -65,5 +68,12 @@
 @media (min-width: 64rem) and (not (pointer: coarse)) {
 	.portfolio-card-section__grid > li {
 		flex-basis: calc((100% - 2 * var(--portfolio-card-gap)) / 3);
+	}
+}
+
+@media (prefers-reduced-transparency: reduce) {
+	.portfolio-card-section__layout {
+		background: #e9e8e4;
+		backdrop-filter: none;
 	}
 }

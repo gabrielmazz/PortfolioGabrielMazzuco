@@ -28,6 +28,8 @@ export interface DocumentSourcePage {
   section?: string
   /** Nesting level in the document outline, starting at 0. */
   level?: number
+  /** Vertical PDF destination in points from the page bottom. */
+  destinationTop?: number
   /** Extracted page text. Blank lines separate paragraphs. */
   text: string
 }

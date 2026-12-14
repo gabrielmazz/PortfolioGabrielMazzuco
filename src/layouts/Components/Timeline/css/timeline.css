@@ -18,11 +18,14 @@
 	min-width: 0;
 	margin-inline: auto;
 	border-block-start: 1px solid var(--timeline-rule);
+	border-inline: 1px solid var(--timeline-rule);
+	background: rgb(233 232 228 / 5%);
+	backdrop-filter: blur(12px);
 }
 
 .portfolio-timeline__title {
 	height: clamp(3.25rem, 7.5vw, 6.75rem);
-	margin-block-end: 1rem;
+	margin-block: 1rem;
 }
 
 .portfolio-timeline--pinned .portfolio-timeline__viewport {
@@ -295,5 +298,12 @@
 
 	.portfolio-timeline__milestone + .portfolio-timeline__milestone {
 		border-block-start: 1px solid var(--timeline-rule);
+	}
+}
+
+@media (prefers-reduced-transparency: reduce) {
+	.portfolio-timeline__layout {
+		background: #e9e8e4;
+		backdrop-filter: none;
 	}
 }

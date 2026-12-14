@@ -1,5 +1,5 @@
 import * as React from "react"
-import type { PDFDocumentLoadingTask, PDFDocumentProxy, RenderTask, TextLayer } from "pdfjs-dist"
+import type { PDFDocumentLoadingTask, PDFDocumentProxy, PDFPageProxy, RenderTask, TextLayer } from "pdfjs-dist"
 
 import type { DocumentHighlight, DocumentSourcePage } from "./DocumentViewer"
 import "./pdf-document-viewer.css"
@@ -12,6 +12,49 @@ interface PdfDocumentViewerProps {
   highlight?: DocumentHighlight
   onPageChange: (page: number) => void
   onPageCount: (count: number) => void
+}
+
+type PdfPageViewport = ReturnType<PDFPageProxy["getViewport"]>
+
+interface DocumentSectionNode {
+  section: DocumentSourcePage
+  children: DocumentSectionNode[]
+}
+
+function buildSectionTree(sections: DocumentSourcePage[]): DocumentSectionNode[] {
+  const roots: DocumentSectionNode[] = []
+  const parents: DocumentSectionNode[] = []
+
+  sections.forEach((section) => {
+    const node: DocumentSectionNode = { section, children: [] }
+    const level = section.level ?? 0
+    const parent = parents[level - 1]
+
+    if (level === 0 || !parent) roots.push(node)
+    else parent.children.push(node)
+
+    parents.length = level
+    parents[level] = node
+  })
+
+  return roots
+}
+
+function sectionKey(section: DocumentSourcePage) {
+  return `${section.number}-${section.section ?? "page"}`
+}
+
+function hasSectionOnPage(node: DocumentSectionNode, page: number): boolean {
+  return node.section.number === page || node.children.some((child) => hasSectionOnPage(child, page))
+}
+
+function sectionGroupsOnPage(nodes: DocumentSectionNode[], page: number): string[] {
+  return nodes.flatMap((node) => {
+    const nested = sectionGroupsOnPage(node.children, page)
+    return node.children.length > 0 && hasSectionOnPage(node, page)
+      ? [...nested, sectionKey(node.section)]
+      : nested
+  })
 }
 
 export default function PdfDocumentViewer({
@@ -29,16 +72,64 @@ export default function PdfDocumentViewer({
   const textLayerRef = React.useRef<HTMLDivElement>(null)
   const renderTask = React.useRef<RenderTask | null>(null)
   const textLayerTask = React.useRef<TextLayer | null>(null)
+  const renderedViewport = React.useRef<PdfPageViewport | null>(null)
+  const renderedPage = React.useRef<number | null>(null)
+  const pendingSection = React.useRef<DocumentSourcePage | null>(null)
   const [pdf, setPdf] = React.useState<PDFDocumentProxy | null>(null)
   const [loading, setLoading] = React.useState(true)
   const [error, setError] = React.useState<string>()
   const [zoom, setZoom] = React.useState(1)
   const [retry, setRetry] = React.useState(0)
   const [viewportSize, setViewportSize] = React.useState({ width: 0, height: 0 })
+  const [activeSectionKey, setActiveSectionKey] = React.useState("")
+  const sectionTree = React.useMemo(() => buildSectionTree(sections), [sections])
+  const [openSectionGroups, setOpenSectionGroups] = React.useState(
+    () => new Set(sectionGroupsOnPage(sectionTree, page)),
+  )
+
+  const scrollToSection = React.useCallback((section: DocumentSourcePage, viewport: PdfPageViewport) => {
+    if (section.destinationTop === undefined) return
+
+    const container = pageViewport.current
+    const pageElement = pageRef.current
+    if (!container || !pageElement) return
+
+    const [, sectionY] = viewport.convertToViewportPoint(0, section.destinationTop)
+    const pageBounds = pageElement.getBoundingClientRect()
+    const containerBounds = container.getBoundingClientRect()
+    container.scrollTop = Math.max(
+      0,
+      container.scrollTop + pageBounds.top - containerBounds.top + sectionY - 24,
+    )
+  }, [])
+
+  const navigateToSection = React.useCallback((section: DocumentSourcePage) => {
+    pendingSection.current = section
+    setActiveSectionKey(sectionKey(section))
+
+    if (renderedPage.current === section.number && renderedViewport.current) {
+      scrollToSection(section, renderedViewport.current)
+      pendingSection.current = null
+    }
+
+    onPageChange(section.number)
+  }, [onPageChange, scrollToSection])
+
+  React.useEffect(() => {
+    const pending = pendingSection.current
+    const activeSection = pending?.number === page
+      ? pending
+      : sections.find((section) => section.number === page)
+    setActiveSectionKey(activeSection ? sectionKey(activeSection) : "")
+    setOpenSectionGroups(new Set(sectionGroupsOnPage(sectionTree, page)))
+  }, [page, sections, sectionTree])
 
   React.useEffect(() => {
     let cancelled = false
     let loadingTask: PDFDocumentLoadingTask | undefined
+    pendingSection.current = null
+    renderedViewport.current = null
+    renderedPage.current = null
     setPdf(null)
     setError(undefined)
     setLoading(true)
@@ -158,6 +249,8 @@ export default function PdfDocumentViewer({
         availableHeight / originalViewport.height,
       )
       const viewport = pdfPage.getViewport({ scale: fitScale * zoom })
+      renderedViewport.current = viewport
+      renderedPage.current = page
       const outputScale = Math.min(window.devicePixelRatio || 1, 2)
       const context = canvas.getContext("2d", { alpha: false })
       if (!context) return
@@ -168,6 +261,8 @@ export default function PdfDocumentViewer({
       textLayerElement.style.setProperty("--total-scale-factor", String(viewport.scale))
       canvas.width = Math.floor(viewport.width * outputScale)
       canvas.height = Math.floor(viewport.height * outputScale)
+      context.fillStyle = "#fff"
+      context.fillRect(0, 0, canvas.width, canvas.height)
       canvas.style.width = `${Math.floor(viewport.width)}px`
       canvas.style.height = `${Math.floor(viewport.height)}px`
 
@@ -198,6 +293,12 @@ export default function PdfDocumentViewer({
       if (highlight?.page === page) {
         highlightTextLayer(textLayer.textDivs, textLayer.textContentItemsStr, highlight.quote)
       }
+
+      const requestedSection = pendingSection.current
+      if (requestedSection?.number === page) {
+        scrollToSection(requestedSection, viewport)
+        pendingSection.current = null
+      }
     }
 
     void renderPage().catch((cause: unknown) => {
@@ -213,35 +314,68 @@ export default function PdfDocumentViewer({
       cancelled = true
       renderTask.current?.cancel()
     }
-  }, [page, pdf, viewportSize, zoom, highlight, retry])
+  }, [page, pdf, viewportSize, zoom, highlight, retry, scrollToSection])
 
   const changeZoom = (amount: number) => setZoom((current) => Math.min(2.5, Math.max(0.5, current + amount)))
-  const currentSectionIndex = sections.findIndex((section) => section.number === page)
+  const renderSection = (node: DocumentSectionNode): React.ReactNode => {
+    const { section, children } = node
+    const key = sectionKey(section)
+    const current = activeSectionKey === key ? "page" : undefined
+    const content = (
+      <>
+        <span className="document-pdf-viewer__section-heading">
+          {section.section ?? `Página ${section.number}`}
+        </span>
+        <span className="document-pdf-viewer__section-page">Página {section.number}</span>
+        <SectionExcerpt section={section} highlight={highlight} />
+      </>
+    )
+
+    if (children.length === 0) {
+      return (
+        <button
+          key={key}
+          type="button"
+          className="document-pdf-viewer__section"
+          aria-current={current}
+          onClick={() => navigateToSection(section)}
+        >
+          {content}
+        </button>
+      )
+    }
+
+    return (
+      <details key={key} className="document-pdf-viewer__section-group" open={openSectionGroups.has(key)}>
+        <summary
+          className="document-pdf-viewer__section document-pdf-viewer__section-group-heading"
+          aria-current={current}
+          onClick={(event) => {
+            event.preventDefault()
+            setOpenSectionGroups((openGroups) => {
+              const next = new Set(openGroups)
+              if (next.has(key)) next.delete(key)
+              else next.add(key)
+              return next
+            })
+            navigateToSection(section)
+          }}
+        >
+          {content}
+        </summary>
+        <div className="document-pdf-viewer__section-children">
+          {children.map(renderSection)}
+        </div>
+      </details>
+    )
+  }
 
   return (
     <div className="document-pdf-viewer" aria-busy={loading}>
       {sections.length > 0 && (
         <aside className="document-pdf-viewer__sections chatcn-scroll" aria-label="Sumário do documento">
           <h2 className="document-pdf-viewer__sections-title">Seções do documento</h2>
-          {sections.map((section, index) => (
-            <button
-              key={`${section.number}-${section.section ?? "page"}`}
-              type="button"
-              className="document-pdf-viewer__section"
-              aria-label={`${section.section ?? "Página"}, página ${section.number}`}
-              aria-current={index === currentSectionIndex ? "page" : undefined}
-              onClick={() => onPageChange(section.number)}
-            >
-              <span
-                className="document-pdf-viewer__section-heading"
-                style={{ paddingInlineStart: `${(section.level ?? 0) * 0.65}rem` }}
-              >
-                {section.section ?? `Página ${section.number}`}
-              </span>
-              <span className="document-pdf-viewer__section-page">Página {section.number}</span>
-              <SectionExcerpt section={section} highlight={highlight} />
-            </button>
-          ))}
+          {sectionTree.map(renderSection)}
         </aside>
       )}
 

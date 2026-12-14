@@ -27,7 +27,7 @@ export default function PortfolioCardSection({ id, title, entries, variant }: Po
 				<div className="portfolio-card-section__title" aria-hidden="true">
 					<TechText
 						text={title}
-						align="left"
+						align="center"
 						fontWeight={600}
 						fontSize={150}
 						intro="metrics"

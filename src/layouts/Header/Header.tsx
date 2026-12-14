@@ -11,9 +11,10 @@ import './css/signature.css'
 
 // Definição dos links de navegação do cabeçalho, labels e hrefs correspondentes
 const navigationLinks = [
+	{ label: 'SOBRE', href: '#sobre' },
+	{ label: 'TRAJETÓRIA', href: '#trajetoria' },
 	{ label: 'PROJETOS', href: '#projetos' },
 	{ label: 'PUBLICAÇÕES', href: '#publicacoes' },
-	{ label: 'SOBRE', href: '#sobre' },
 	{ label: 'CONTATO', href: '#contato' },
 ]
 
