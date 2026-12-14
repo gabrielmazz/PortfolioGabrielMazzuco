@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url'
 
 // https://vite.dev/config/
 export default defineConfig({
+  base: process.env.GITHUB_ACTIONS ? '/PortfolioGabrielMazzuco/' : '/',
   devtools: {
     // Remove this `apply` property to enable devtools for build as well
     apply: 'serve',
